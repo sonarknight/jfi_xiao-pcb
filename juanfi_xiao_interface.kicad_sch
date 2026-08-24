@@ -7102,28 +7102,6 @@
 	)
 	(wire
 		(pts
-			(xy 177.8 120.65)
-			(xy 204.47 120.65)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "e83fc474-fe50-44a0-8a8a-ab30b1e92da5")
-	)
-	(wire
-		(pts
-			(xy 204.47 120.65)
-			(xy 204.47 137.16)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "1132561e-e923-4c65-98d7-27c9630a6218")
-	)
-	(wire
-		(pts
 			(xy 66.04 31.75)
 			(xy 68.58 31.75)
 		)
@@ -7610,6 +7588,267 @@
 		)
 		(uuid "a710a919-f962-4166-8b3d-d90a02ad7ca1")
 	)
+	(text "A1: USB-C / 1S LIPO INPUT & PROTECTION"
+		(at 50 15 0)
+		(effects
+			(font
+				(size 1.3 1.3)
+			)
+		)
+		(uuid "1a9ce58f-0dc0-4dfd-a0d5-9f9f7da5851d")
+	)
+	(text "B1: XIAO ESP32-C3 MODULE"
+		(at 37 67 0)
+		(effects
+			(font
+				(size 1.3 1.3)
+			)
+		)
+		(uuid "f721e317-920b-4461-b0c1-479577fd439e")
+	)
+	(text "C1: COIN SELECTOR / PROTECTION"
+		(at 40 109 0)
+		(effects
+			(font
+				(size 1.2 1.2)
+			)
+		)
+		(uuid "69bcf85f-b6a1-454c-a9a9-fa8efc2f0867")
+	)
+	(text "D1: TEST POINTS"
+		(at 25 155 0)
+		(effects
+			(font
+				(size 1.2 1.2)
+			)
+		)
+		(uuid "7124f389-6101-49ba-a361-4f0c75706a51")
+	)
+	(text "USB-C 5V PRIMARY INPUT IS ON U1; VBUS_USB_5V IS MODULE ACCESS/TEST."
+		(at 55 19 0)
+		(effects
+			(font
+				(size 0.9 0.9)
+			)
+		)
+		(uuid "a20ff74b-8769-4a4f-8b18-a48524d9a1fd")
+	)
+	(text "1S LIPO: 3.7V NOM, 4.2V MAX, 1000–2000mAh; USE A PROTECTED CELL."
+		(at 55 22 0)
+		(effects
+			(font
+				(size 0.9 0.9)
+			)
+		)
+		(uuid "923e564d-87c1-4110-9588-1b9f20b3dc4c")
+	)
+	(text "BAT+/BAT− ARE XIAO UNDERSIDE PADS; DO NOT PARALLEL AN EXTERNAL +3V3 SOURCE."
+		(at 50 103 0)
+		(effects
+			(font
+				(size 0.9 0.9)
+			)
+		)
+		(uuid "e413ee58-af09-4594-8d31-621715ee1e68")
+	)
+	(text "J2: 1 +12V_COIN   2 COIN_OUT_RAW   3 GND   4 COUNTER (NC)"
+		(at 47 112 0)
+		(effects
+			(font
+				(size 0.8 0.8)
+			)
+		)
+		(uuid "4c1dc088-5530-492b-833e-4ad9a0e3fe0c")
+	)
+	(text "D2: DESIGN NOTES"
+		(at 145 155 0)
+		(effects
+			(font
+				(size 1.2 1.2)
+			)
+		)
+		(uuid "9e52e5e5-a705-4ba2-816d-69e81f6e8084")
+	)
+	(text "1. USB-C 5V is the primary input through the XIAO onboard connector."
+		(at 145 160 0)
+		(effects
+			(font
+				(size 0.85 0.85)
+			)
+		)
+		(uuid "2c1aa425-8c5b-4fff-a7c4-ea18facbd68f")
+	)
+	(text "2. Use a protected 1S LiPo; verify cell discharge and connector polarity."
+		(at 145 164 0)
+		(effects
+			(font
+				(size 0.85 0.85)
+			)
+		)
+		(uuid "26476da1-12a7-4e1e-aa4b-40eeb4e1e985")
+	)
+	(text "3. TPS61085 values follow TI's 12V/600mA reference; validate PCB thermals/layout."
+		(at 145 168 0)
+		(effects
+			(font
+				(size 0.85 0.85)
+			)
+		)
+		(uuid "61a573fa-36ca-474a-b2c6-9df3a3761179")
+	)
+	(text "4. Allan selector: 12V/50mA nominal; output voltage/type remains unverified."
+		(at 145 172 0)
+		(effects
+			(font
+				(size 0.85 0.85)
+			)
+		)
+		(uuid "f064005c-30ba-4854-a53d-27227fc39cca")
+	)
+	(text "5. Bridge + optocoupler + Schmitt condition the signal; grounds are shared."
+		(at 145 176 0)
+		(effects
+			(font
+				(size 0.85 0.85)
+			)
+		)
+		(uuid "4ba4c7b6-a9eb-4b86-9e81-06a86d04dd81")
+	)
+	(text "6. COIN_LOGIC uses firmware numeric GPIO4 = XIAO D2, not XIAO D4."
+		(at 145 180 0)
+		(effects
+			(font
+				(size 0.85 0.85)
+			)
+		)
+		(uuid "3abfc180-bd8d-4139-8ebe-40d28c9718ad")
+	)
+	(text "7. STATUS_LED uses GPIO10 / XIAO D10 and is active-high."
+		(at 145 184 0)
+		(effects
+			(font
+				(size 0.85 0.85)
+			)
+		)
+		(uuid "9d25efa7-e67d-4235-ad76-d85403999f1e")
+	)
+	(text "8. Maintain antenna keepout; verify exact underside battery-pad footprint."
+		(at 145 188 0)
+		(effects
+			(font
+				(size 0.85 0.85)
+			)
+		)
+		(uuid "d7c9a1bc-0d35-478d-a6b6-5a79ce886893")
+	)
+	(text "D3: FIRMWARE PIN MAPPING"
+		(at 240 155 0)
+		(effects
+			(font
+				(size 1.2 1.2)
+			)
+		)
+		(uuid "561c5cf6-db27-459e-acb3-39c6bb2bb2bb")
+	)
+	(text "FUNCTION      FIRMWARE VALUE      XIAO PIN          PCB NET"
+		(at 240 160 0)
+		(effects
+			(font
+				(size 0.72 0.72)
+			)
+		)
+		(uuid "43bd742c-d541-44da-9d7e-a730f77a998a")
+	)
+	(text "Coin input    numeric 4 / GPIO4   D2 / GPIO4        COIN_LOGIC"
+		(at 240 164 0)
+		(effects
+			(font
+				(size 0.72 0.72)
+			)
+		)
+		(uuid "15ead707-0211-436e-9764-db54f9d77ad1")
+	)
+	(text "Status LED    numeric 10/GPIO10   D10 / GPIO10      STATUS_LED"
+		(at 240 168 0)
+		(effects
+			(font
+				(size 0.72 0.72)
+			)
+		)
+		(uuid "31f7230a-521c-43a3-9a39-359ed70b3efe")
+	)
+	(text "IMPORTANT: firmware comment “D4” conflicts with the XIAO GPIO mapping."
+		(at 240 172 0)
+		(effects
+			(font
+				(size 0.72 0.72)
+			)
+		)
+		(uuid "f9a27b3b-859f-4946-9c46-136ac3ed7fe4")
+	)
+	(text "Interrupt mode: INPUT_PULLUP, RISING. Verify selector NO/NC and pulse polarity."
+		(at 240 176 0)
+		(effects
+			(font
+				(size 0.72 0.72)
+			)
+		)
+		(uuid "d4bb93e9-3dbd-47ce-8088-ca50c8599b15")
+	)
+	(text "Coin output type is unverified; conditioning supports either output polarity."
+		(at 240 180 0)
+		(effects
+			(font
+				(size 0.72 0.72)
+			)
+		)
+		(uuid "16507358-ac95-4dc1-aac4-25bfd904d6cb")
+	)
+	(text "TPS61085 boost capacity exceeds the published 12V / 50mA selector load."
+		(at 240 184 0)
+		(effects
+			(font
+				(size 0.72 0.72)
+			)
+		)
+		(uuid "e2fd34c1-034e-4725-a5c4-8a5550a168ab")
+	)
+	(text "REV-B SOURCE OR: USB VBUS is preferred; LiPo is backup. USB and battery must not be directly paralleled."
+		(at 74.93 57.15 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+		(uuid "7887a759-c285-4a7b-9a9b-eb5af568737f")
+	)
+	(text "SIGNAL CONDITIONING ONLY — NOT GALVANIC ISOLATION; SYSTEM GROUNDS ARE SHARED."
+		(at 20.32 151.13 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+		(uuid "f66964f5-8ebe-46a7-a7e2-ff2d6a4bf5d8")
+	)
+	(text "FIRMWARE MAP: Coin Input = GPIO4 / D2 / COIN_LOGIC. Status LED = GPIO10 / D10 / STATUS_LED. Old D4 comment is inconsistent."
+		(at 111.76 181.61 0)
+		(effects
+			(font
+				(size 1.1 1.1)
+			)
+		)
+		(uuid "fb39710b-854f-4af4-b3ef-07c2140a235a")
+	)
+	(text "WARNING: GPIO2 / D0 is boot/strapping-sensitive; service circuitry must not force an invalid level during reset."
+		(at 190.5 101.6 0)
+		(effects
+			(font
+				(size 1.1 1.1)
+			)
+		)
+		(uuid "86c1a187-5c9d-4ff4-9e12-0cd4df9eb524")
+	)
 	(label "VBAT_PROT"
 		(at 68.58 31.75 0)
 		(effects
@@ -7910,16 +8149,6 @@
 		)
 		(uuid "14b37672-0e6f-46ce-9b56-260dee6ce8d4")
 	)
-	(label "VBAT_PROT"
-		(at 110.49 25.4 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "7d54bcfd-d741-40f7-8abd-d0ccfbb91a55")
-	)
 	(label "+12V_BOOST"
 		(at 196.85 35.56 0)
 		(effects
@@ -8000,131 +8229,146 @@
 		)
 		(uuid "0bb43532-eba3-4aaa-96fc-c50755abbea1")
 	)
-  (text "A1: USB-C / 1S LIPO INPUT & PROTECTION"
-    (at 50 15 0)
-    (effects (font (size 1.3 1.3)))
-    (uuid "1a9ce58f-0dc0-4dfd-a0d5-9f9f7da5851d")
-  )
-  (text "B1: XIAO ESP32-C3 MODULE"
-    (at 37 67 0)
-    (effects (font (size 1.3 1.3)))
-    (uuid "f721e317-920b-4461-b0c1-479577fd439e")
-  )
-  (text "C1: COIN SELECTOR / PROTECTION"
-    (at 40 109 0)
-    (effects (font (size 1.2 1.2)))
-    (uuid "69bcf85f-b6a1-454c-a9a9-fa8efc2f0867")
-  )
-  (text "D1: TEST POINTS"
-    (at 25 155 0)
-    (effects (font (size 1.2 1.2)))
-    (uuid "7124f389-6101-49ba-a361-4f0c75706a51")
-  )
-  (text "USB-C 5V PRIMARY INPUT IS ON U1; VBUS_USB_5V IS MODULE ACCESS/TEST."
-    (at 55 19 0)
-    (effects (font (size 0.9 0.9)))
-    (uuid "a20ff74b-8769-4a4f-8b18-a48524d9a1fd")
-  )
-  (text "1S LIPO: 3.7V NOM, 4.2V MAX, 1000–2000mAh; USE A PROTECTED CELL."
-    (at 55 22 0)
-    (effects (font (size 0.9 0.9)))
-    (uuid "923e564d-87c1-4110-9588-1b9f20b3dc4c")
-  )
-  (text "BAT+/BAT− ARE XIAO UNDERSIDE PADS; DO NOT PARALLEL AN EXTERNAL +3V3 SOURCE."
-    (at 50 103 0)
-    (effects (font (size 0.9 0.9)))
-    (uuid "e413ee58-af09-4594-8d31-621715ee1e68")
-  )
-  (text "J2: 1 +12V_COIN   2 COIN_OUT_RAW   3 GND   4 COUNTER (NC)"
-    (at 47 112 0)
-    (effects (font (size 0.8 0.8)))
-    (uuid "4c1dc088-5530-492b-833e-4ad9a0e3fe0c")
-  )
-  (text "D2: DESIGN NOTES"
-    (at 145 155 0)
-    (effects (font (size 1.2 1.2)))
-    (uuid "9e52e5e5-a705-4ba2-816d-69e81f6e8084")
-  )
-  (text "1. USB-C 5V is the primary input through the XIAO onboard connector."
-    (at 145 160 0)
-    (effects (font (size 0.85 0.85)))
-    (uuid "2c1aa425-8c5b-4fff-a7c4-ea18facbd68f")
-  )
-  (text "2. Use a protected 1S LiPo; verify cell discharge and connector polarity."
-    (at 145 164 0)
-    (effects (font (size 0.85 0.85)))
-    (uuid "26476da1-12a7-4e1e-aa4b-40eeb4e1e985")
-  )
-  (text "3. TPS61085 values follow TI's 12V/600mA reference; validate PCB thermals/layout."
-    (at 145 168 0)
-    (effects (font (size 0.85 0.85)))
-    (uuid "61a573fa-36ca-474a-b2c6-9df3a3761179")
-  )
-  (text "4. Allan selector: 12V/50mA nominal; output voltage/type remains unverified."
-    (at 145 172 0)
-    (effects (font (size 0.85 0.85)))
-    (uuid "f064005c-30ba-4854-a53d-27227fc39cca")
-  )
-  (text "5. Bridge + optocoupler + Schmitt condition the signal; grounds are shared."
-    (at 145 176 0)
-    (effects (font (size 0.85 0.85)))
-    (uuid "4ba4c7b6-a9eb-4b86-9e81-06a86d04dd81")
-  )
-  (text "6. COIN_LOGIC uses firmware numeric GPIO4 = XIAO D2, not XIAO D4."
-    (at 145 180 0)
-    (effects (font (size 0.85 0.85)))
-    (uuid "3abfc180-bd8d-4139-8ebe-40d28c9718ad")
-  )
-  (text "7. STATUS_LED uses GPIO10 / XIAO D10 and is active-high."
-    (at 145 184 0)
-    (effects (font (size 0.85 0.85)))
-    (uuid "9d25efa7-e67d-4235-ad76-d85403999f1e")
-  )
-  (text "8. Maintain antenna keepout; verify exact underside battery-pad footprint."
-    (at 145 188 0)
-    (effects (font (size 0.85 0.85)))
-    (uuid "d7c9a1bc-0d35-478d-a6b6-5a79ce886893")
-  )
-  (text "D3: FIRMWARE PIN MAPPING"
-    (at 240 155 0)
-    (effects (font (size 1.2 1.2)))
-    (uuid "561c5cf6-db27-459e-acb3-39c6bb2bb2bb")
-  )
-  (text "FUNCTION      FIRMWARE VALUE      XIAO PIN          PCB NET"
-    (at 240 160 0)
-    (effects (font (size 0.72 0.72)))
-    (uuid "43bd742c-d541-44da-9d7e-a730f77a998a")
-  )
-  (text "Coin input    numeric 4 / GPIO4   D2 / GPIO4        COIN_LOGIC"
-    (at 240 164 0)
-    (effects (font (size 0.72 0.72)))
-    (uuid "15ead707-0211-436e-9764-db54f9d77ad1")
-  )
-  (text "Status LED    numeric 10/GPIO10   D10 / GPIO10      STATUS_LED"
-    (at 240 168 0)
-    (effects (font (size 0.72 0.72)))
-    (uuid "31f7230a-521c-43a3-9a39-359ed70b3efe")
-  )
-  (text "IMPORTANT: firmware comment “D4” conflicts with the XIAO GPIO mapping."
-    (at 240 172 0)
-    (effects (font (size 0.72 0.72)))
-    (uuid "f9a27b3b-859f-4946-9c46-136ac3ed7fe4")
-  )
-  (text "Interrupt mode: INPUT_PULLUP, RISING. Verify selector NO/NC and pulse polarity."
-    (at 240 176 0)
-    (effects (font (size 0.72 0.72)))
-    (uuid "d4bb93e9-3dbd-47ce-8088-ca50c8599b15")
-  )
-  (text "Coin output type is unverified; conditioning supports either output polarity."
-    (at 240 180 0)
-    (effects (font (size 0.72 0.72)))
-    (uuid "16507358-ac95-4dc1-aac4-25bfd904d6cb")
-  )
-  (text "TPS61085 boost capacity exceeds the published 12V / 50mA selector load."
-    (at 240 184 0)
-    (effects (font (size 0.72 0.72)))
-    (uuid "e2fd34c1-034e-4725-a5c4-8a5550a168ab")
-  )
+	(label "BOOST_IN"
+		(at 110.49 25.4 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "30a5f58b-b948-40f4-be78-8aa4dca498ab")
+	)
+	(label "BOOST_IN"
+		(at 78.74 63.5 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "a6222ade-12b6-4055-88d6-7f6448e5d46a")
+	)
+	(label "VBUS_USB_5V"
+		(at 86.36 63.5 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "f108f7d6-1df2-486a-b19c-eac165cf0da5")
+	)
+	(label "BOOST_IN"
+		(at 78.74 71.12 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "a3050261-45b1-4e64-956e-1446918ca7ff")
+	)
+	(label "VBAT_PROT"
+		(at 86.36 71.12 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "94041936-d8dc-40f7-8d30-bfddfb4e2775")
+	)
+	(label "BOOST_IN"
+		(at 116.84 63.5 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "659b02ca-5265-44c0-8e32-623b2f5fa5ba")
+	)
+	(label "COIN_OPTO_IN"
+		(at 204.47 137.16 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "81607d33-88db-4814-b5cc-f1ef7c8edc60")
+	)
+	(label "+3V3"
+		(at 153.67 114.3 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "fffd6738-c2b6-4ca7-ae37-0b95477a12cc")
+	)
+	(label "BOOST_IN"
+		(at 110.49 25.4 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "2373a610-1473-415e-8eb0-4381cc442d62")
+	)
+	(label "+3V3"
+		(at 177.8 120.65 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "3c991085-96e1-4595-92b3-0ed805f3c9df")
+	)
+	(label "GND"
+		(at 177.8 140.97 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "2a4a76a1-d15d-4887-99ec-d46dc44f7bb4")
+	)
+	(label "GND"
+		(at 204.47 144.78 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "b9078e2c-9482-4b0e-bba5-141259b745aa")
+	)
+	(label "+3V3"
+		(at 215.9 116.84 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "05df7f5a-b88b-4e2c-b1a4-3aa44c137e89")
+	)
+	(label "GND"
+		(at 215.9 124.46 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "c4590757-6fe6-4275-b6d4-cc26e5b868b5")
+	)
 	(symbol
 		(lib_id "Device:Battery_Cell")
 		(at 17.78 34.29 270)
@@ -8245,7 +8489,7 @@
 				)
 			)
 		)
-		(property "Value" "1.5A PTC"
+		(property "Value" "1.5A PTC, MPN TBD - validate hold/trip curve"
 			(at 44.45 31.75 90)
 			(effects
 				(font
@@ -8506,7 +8750,7 @@
 				)
 			)
 		)
-		(property "Value" "3.3uH >=3A"
+		(property "Value" "3.3uH, Isat >=3.5A preferred, LOW DCR, MPN TBD"
 			(at 104.14 36.195 90)
 			(effects
 				(font
@@ -8565,7 +8809,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Diode_SMD:D_SOD-323"
+		(property "Footprint" "Diode_SMD:D_SOD-123F"
 			(at 154.94 38.1 0)
 			(hide yes)
 			(effects
@@ -9079,7 +9323,7 @@
 				)
 			)
 		)
-		(property "Value" "FERRITE >=0.5A"
+		(property "Value" "FERRITE >=0.5A, MPN TBD - verify current rating"
 			(at 210.82 34.29 90)
 			(effects
 				(font
@@ -12322,6 +12566,576 @@
 			(project "juanfi_xiao_interface"
 				(path "/7c484fbf-3008-409b-8f6a-61ff4ed2558d"
 					(reference "#FLG003")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Connector:TestPoint")
+		(at 116.84 63.5 0)
+		(unit 1)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "1ef6c447-2926-4b81-8da5-0e368d3ea21b")
+		(property "Reference" "TP11"
+			(at 116.84 56.642 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "BOOST_IN"
+			(at 116.84 58.42 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "TestPoint:TestPoint_Pad_D1.5mm"
+			(at 116.84 63.5 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 116.84 63.5 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(instances
+			(project "juanfi_xiao_interface"
+				(path "/7c484fbf-3008-409b-8f6a-61ff4ed2558d"
+					(reference "TP11")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:C")
+		(at 215.9 120.65 0)
+		(unit 1)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "9528a720-9463-4a2b-898d-43b87c5a66fe")
+		(property "Reference" "C15"
+			(at 216.535 118.11 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "100nF U4 LOCAL DECOUPLING"
+			(at 216.535 123.19 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
+			(at 215.9 120.65 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 215.9 120.65 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(instances
+			(project "juanfi_xiao_interface"
+				(path "/7c484fbf-3008-409b-8f6a-61ff4ed2558d"
+					(reference "C15")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:D")
+		(at 82.55 63.5 0)
+		(unit 1)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "4d3be492-0d07-4dbe-9caa-b93f87dab6b7")
+		(property "Reference" "D5"
+			(at 82.55 60.96 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "SCHOTTKY USB OR, >=2A pulse, low Vf, MPN TBD"
+			(at 82.55 66.04 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Diode_SMD:D_SMA"
+			(at 82.55 63.5 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 82.55 63.5 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(instances
+			(project "juanfi_xiao_interface"
+				(path "/7c484fbf-3008-409b-8f6a-61ff4ed2558d"
+					(reference "D5")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:D")
+		(at 82.55 71.12 0)
+		(unit 1)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "a94eb740-6af9-4b23-bef8-4eaf5c34e82b")
+		(property "Reference" "D6"
+			(at 82.55 68.58 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "SCHOTTKY BAT OR, >=2A pulse, low Vf, MPN TBD"
+			(at 82.55 73.66 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Diode_SMD:D_SMA"
+			(at 82.55 71.12 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 82.55 71.12 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(instances
+			(project "juanfi_xiao_interface"
+				(path "/7c484fbf-3008-409b-8f6a-61ff4ed2558d"
+					(reference "D6")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:+3V3")
+		(at 153.67 114.3 0)
+		(unit 1)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "1dcd9b43-1c17-4ad5-9269-69cfa26e30e9")
+		(property "Reference" "#PWR029"
+			(at 153.67 118.11 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "+3V3"
+			(at 153.67 110.744 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 153.67 114.3 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 153.67 114.3 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(instances
+			(project "juanfi_xiao_interface"
+				(path "/7c484fbf-3008-409b-8f6a-61ff4ed2558d"
+					(reference "#PWR029")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:+3V3")
+		(at 177.8 120.65 0)
+		(unit 1)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "dd0a38d7-cc8e-40e8-81b9-e075f9c8176e")
+		(property "Reference" "#PWR030"
+			(at 177.8 124.46 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "+3V3"
+			(at 177.8 117.094 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 177.8 120.65 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 177.8 120.65 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(instances
+			(project "juanfi_xiao_interface"
+				(path "/7c484fbf-3008-409b-8f6a-61ff4ed2558d"
+					(reference "#PWR030")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 177.8 140.97 0)
+		(unit 1)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "90b2ea78-79c4-496d-a539-e6cc2d1a6448")
+		(property "Reference" "#PWR031"
+			(at 177.8 147.32 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 177.8 144.78 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 177.8 140.97 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 177.8 140.97 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(instances
+			(project "juanfi_xiao_interface"
+				(path "/7c484fbf-3008-409b-8f6a-61ff4ed2558d"
+					(reference "#PWR031")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 204.47 144.78 0)
+		(unit 1)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "a355389b-8beb-49c9-ab6c-ac1a900371d7")
+		(property "Reference" "#PWR032"
+			(at 204.47 151.13 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 204.47 148.59 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 204.47 144.78 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 204.47 144.78 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(instances
+			(project "juanfi_xiao_interface"
+				(path "/7c484fbf-3008-409b-8f6a-61ff4ed2558d"
+					(reference "#PWR032")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:+3V3")
+		(at 215.9 116.84 0)
+		(unit 1)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "5c907294-3006-49f1-b9b1-7cb17bc5d2bc")
+		(property "Reference" "#PWR033"
+			(at 215.9 120.65 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "+3V3"
+			(at 215.9 113.284 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 215.9 116.84 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 215.9 116.84 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(instances
+			(project "juanfi_xiao_interface"
+				(path "/7c484fbf-3008-409b-8f6a-61ff4ed2558d"
+					(reference "#PWR033")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 215.9 124.46 0)
+		(unit 1)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "e22b0e1b-3400-45da-b7ff-0b77a7dc97c0")
+		(property "Reference" "#PWR034"
+			(at 215.9 130.81 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 215.9 128.27 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 215.9 124.46 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 215.9 124.46 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(instances
+			(project "juanfi_xiao_interface"
+				(path "/7c484fbf-3008-409b-8f6a-61ff4ed2558d"
+					(reference "#PWR034")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:PWR_FLAG")
+		(at 110.49 25.4 0)
+		(unit 1)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "d14ab942-9210-4ffd-ab88-aeb5d33f5e3c")
+		(property "Reference" "#PWR035"
+			(at 110.49 23.495 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "PWR_FLAG"
+			(at 110.49 21.59 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 110.49 25.4 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 110.49 25.4 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(instances
+			(project "juanfi_xiao_interface"
+				(path "/7c484fbf-3008-409b-8f6a-61ff4ed2558d"
+					(reference "#PWR035")
 					(unit 1)
 				)
 			)

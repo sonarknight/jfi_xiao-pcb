@@ -61,3 +61,7 @@ The schematic appears to implement a battery-powered coin-interface controller b
 4. Create the PCB outline and synchronize the schematic into the PCB.
 5. Place and route the power, boost, coin-isolation, and ESP32 sections with appropriate current and voltage clearances.
 6. Run ERC/DRC and update this handoff document with the verified status.
+
+## Rev-B engineering revision
+
+The active working branch `rev-b-power-conditioning` contains the Rev-B schematic correction work. See [`docs/rev-b_engineering_report.md`](docs/rev-b_engineering_report.md) for the exact power-source OR stage, filtering changes, ERC result, PCB blockers, net classes, footprint caveats, and bench-test plan.
