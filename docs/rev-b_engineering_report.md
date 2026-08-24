@@ -1,107 +1,109 @@
-# JuanFi XIAO Interface — Rev-B.1 Pre-layout Release Gate
+# JuanFi XIAO Interface — Rev-B.2 System Power Release
 
 ## Result
 
-**BLOCKED.** The schematic is electrically updated and ERC has 0 errors, but PCB synchronization is not authorized until U5 has an authoritative TPS2116DRLR DRL footprint and the existing D1/XIAO footprints complete their physical audits.
+**PARTIAL / BLOCKED.** The dedicated USB power architecture, XIAO VBUS isolation, revised TPS2116 threshold, status test point, battery requirement, and ERC correction are applied. PCB synchronization remains blocked by the TPS2116 project footprint and the XIAO custom-footprint mismatch.
 
-## TPS2116 implementation
+## XIAO USB Current Path
 
-`D5` and `D6` were removed. `U5` is the project-local TPS2116 symbol with the TI datasheet pinout:
+Official Seeed v1.3 schematic path:
 
-| Pin | Function | Net |
-|---:|---|---|
-| 1 | GND | `GND` |
-| 2, 7 | VOUT | `BOOST_IN` |
-| 3 | VIN1 | `VBUS_USB_5V` |
-| 4 | PR1 | `TPS2116_PR1` |
-| 5 | MODE | `VBUS_USB_5V` |
-| 6 | VIN2 | `VBAT_PROT` |
-| 8 | ST | NC |
+`USB0 VBUS → F1 6V/500mA fuse → USB_FUSED_5V/VUSB → XIAO power circuitry and exposed 5V/VBUS`
 
-MODE tied to VIN1 selects automatic priority mode. USB is VIN1, so valid USB remains selected and the battery is the backup VIN2. The TPS2116 reverse-current blocking and break-before-make behavior prevent direct rail paralleling.
+The XIAO USB path must not supply the TPS61085 system boost. The [official v1.3 schematic](https://files.seeedstudio.com/wiki/XIAO_WiFi/Resources/XIAO_ESP32C3_v1.3_SCH_260116.pdf) identifies F1 as `6V_500mA_Fuse`, and the Seeed documentation identifies the 5V pin as VBUS input/output. This is a system power architecture blocker if used as the boost source.
 
-### PR1 threshold calculation
+## Dedicated System USB Input
 
-R11 = 33.0 kΩ, R12 = 10.0 kΩ, both 1%. R11 is from VIN1 to PR1; R12 is from PR1 to GND. Using `VSW = VREF × (R11 + R12) / R12` and TI VREF = 0.92 V minimum, 1.00 V typical, 1.08 V maximum:
+Added `J4`, a USB-C power-only sink with footprint `Connector_USB:USB_C_Receptacle_GCT_USB4125-xx-x_6P_TopMnt_Horizontal`.
+
+- `J4 VBUS → SYS_USB_5V`
+- CC1 → R13 = 5.1 kΩ → GND
+- CC2 → R14 = 5.1 kΩ → GND
+- D6: `SYS_USB_5V` to GND USB VBUS TVS/ESD, MPN TBD
+- C18 = 10 µF bulk and C19 = 100 nF ceramic
+- TP13 = `SYS_USB_5V`
+- `SYS_USB_5V → U5 VIN1` directly
+
+`SYS_USB_5V` is assigned to the new `PWR_SYS_USB` class: 1.00 mm track, 0.25 mm clearance, 0.80/0.40 mm via.
+
+## XIAO Power / Charging Interaction
+
+Added D5 as a one-way XIAO VBUS isolation path:
+
+`SYS_USB_5V → D5 anode (pin 2) → D5 cathode (pin 1) → VBUS_USB_5V → U1 5V/VBUS`
+
+This powers the XIAO from system USB while reverse-biasing D5 when a PC is connected to the XIAO USB-C connector. The XIAO battery remains on `VBAT_PROT`; Seeed documents battery operation and an internal protection circuit. Final board-level charging behavior still requires bench validation with both USB connectors populated.
+
+## TPS2116 Threshold
+
+R11 changed to 30.1 kΩ, 1%; R12 remains 10.0 kΩ, 1%.
+
+Using `VSW = VREF × (R11 + R12) / R12`, VREF = 0.92/1.00/1.08 V, and 1% resistor limits:
 
 | Case | Divider factor | VSW |
 |---|---:|---:|
-| Minimum | (32.67 + 10.10) / 10.10 = 4.2347 | 3.896 V |
-| Typical | (33.00 + 10.00) / 10.00 = 4.3000 | 4.300 V |
-| Maximum | (33.33 + 9.90) / 9.90 = 4.3667 | 4.716 V |
+| Minimum | (29.799 + 10.100) / 10.100 = 3.9504 | 3.634 V |
+| Typical | (30.100 + 10.000) / 10.000 = 4.0100 | 4.010 V |
+| Maximum | (30.401 + 9.900) / 9.900 = 4.0708 | 4.396 V |
 
-The nominal threshold meets the 4.2–4.4 V target. The wide worst-case range is a design-review item: confirm the valid USB VBUS range and desired switchover behavior before production release.
+This provides better practical margin for a 5 V USB input than the prior 4.716 V worst-case threshold.
 
-### Input/output capacitance
+## TPS2116 Status
 
-C16 = 1 µF from `VBUS_USB_5V` to GND and C17 = 1 µF from `VBAT_PROT` to GND were added at U5 inputs. Existing C2 = 10 µF and C3 = 1 µF remain on `BOOST_IN` for the TPS61085 input network. The mux datasheet recommends local input capacitance and at least 0.1 µF on VOUT; the existing boost input capacitance exceeds the minimum output capacitance recommendation.
+TP12 = `PWR_SRC_STATUS`. ST pin 8 is connected to this net and R15 = 10 kΩ pulls it up to +3V3. No XIAO GPIO is used; therefore no boot-sensitive pin is affected.
 
-## Power-state analysis
+## TPS2116 Footprint
 
-- **USB + battery:** VIN1 is valid and prioritized; `BOOST_IN` is USB minus U5 path loss. Battery remains on XIAO BAT+/charger and is not back-fed.
-- **USB only:** VIN1 powers VOUT and the TPS61085; the system and coin supply operate from USB.
-- **Battery only:** VIN1 is invalid; VIN2 powers `BOOST_IN`, U2, and the coin supply.
-- **Neither:** both inputs are absent; U5 output and the system are off. No direct VBUS-to-battery path exists in the schematic.
+The TI DRL package is 8-pin SOT-5X3, nominal 2.1 × 1.6 mm, 0.5 mm pitch. The installed KiCad 10 `Package_TO_SOT_SMD:SOT-583-8` library footprint matches the TI package dimensions and pad pitch, including pin-1 marker and courtyard, but Konnect rejected assigning it as an unqualified generic substitute. U5 remains marked with a TBD footprint pending explicit authoritative CAD acceptance/import.
 
-## Current and low-battery analysis
+## D1 Footprint
 
-TPS2116 limits from TI are 1.6–5.5 V input, 2.5 A maximum continuous current, and approximately 40 mΩ typical on-resistance. The board’s final 12 V load is not established. At an illustrative 12 V / 50 mA load, assuming 85% efficiency and 3.0 V battery input, converter input current is about 0.235 A. A true 12 V / 600 mA load would be about 2.82 A at 3.0 V and would exceed the mux limit; therefore no 600 mA board rating is claimed. Startup, transient, thermal, and low-battery current still require measurement/calculation.
+The installed KiCad 10 `Diode_SMD:D_SOD-123F` footprint was resolved and inspected. It has pads 1 and 2, 1.1 × 1.1 mm, 2.8 mm pad pitch, a cathode-side silkscreen marker, and a 4.4 × 2.3 mm courtyard. Project connectivity is correct: D1 pin 1 cathode → `+12V_BOOST`; D1 pin 2 anode → U2 SW.
 
-TPS61085 minimum VIN is 2.3 V. With the mux, `BOOST_IN ≈ VBAT_PROT − IIN × 0.040 Ω`; the prior Schottky-drop penalty is removed. The protected-cell cutoff voltage remains **TBD** and must be specified before claiming the usable battery operating range.
+## XIAO Official Footprint Comparison
 
-## TPS61085 and D1
+The official Seeed archive was downloaded and compared with `JuanFi_Footprints:Seeed_XIAO_ESP32C3_BAT`.
 
-U2 VIN, EN, FREQ, C2, and C3 remain on `BOOST_IN`. FREQ is tied high to `BOOST_IN`, selecting the TPS61085 high-frequency mode (1.2 MHz per the TI datasheet). U2 SW connects to D1 anode; D1 cathode is `+12V_BOOST`. The schematic field is `Diode_SMD:D_SOD-123F`, but the installed standard-library file was not resolvable through the current Konnect environment, so pad/courtyard/cathode-marking verification remains open.
+| Property | Project footprint | Official Seeed footprint | Result |
+|---|---|---|---|
+| Envelope | 17.8 × 21 mm fab geometry | 17.8 × 21 mm | Match |
+| Side pads | 14 pads, 2.54 mm pitch | 14 pads, 2.54 mm pitch | Match conceptually |
+| Side pad size | 3.15 × 1.0 mm | 2.75 × 2.0 mm | Mismatch |
+| Underside pads | 2 BAT pads only | 8 underside pads, including BAT pads | Mismatch |
+| BAT pad coordinates | approx. x −3.85 mm | official pads 21/22 approx. x −4.455 mm after centering | Mismatch |
+| USB/Pin-1 graphics | Custom approximation | Official silkscreen/Pin-1 geometry | Requires replacement |
+| U.FL / antenna | Not mechanically verified | Present in official module resources | Requires mechanical audit |
 
-The old “12V/600mA reference” notes were removed. TI example values do not establish this board’s final current rating; board load must be determined separately from efficiency, thermal, inductor saturation, diode current, and PCB layout analysis.
+The custom footprint is not approved for PCB release. The official Seeed KiCad resources, DXF, bottom-pad data, and 3D model are listed by the [Seeed resource page](https://wiki.seeedstudio.com/XIAO_ESP32C3_Getting_Started/).
 
-## Coin conditioning
+## Battery Requirement
 
-`U3 PC817C` collector → `COIN_OPTO_IN`; R9 = 10 kΩ pulls `COIN_OPTO_IN` to +3V3; C13 = 100 nF filters `COIN_OPTO_IN` to GND; U4 pin 2 is input and pin 4 is output; U4 pin 5 is +3V3 and pin 3 is GND; U4 pin 1 is NC. U4 output is `COIN_LOGIC_RAW`; R10 = 1 kΩ leads to `COIN_LOGIC`; C14 = 1 nF remains from `COIN_LOGIC` to GND; C15 = 100 nF is U4 local supply decoupling. This is signal conditioning, not galvanic isolation; system grounds are shared.
+Added design requirement:
 
-## XIAO footprint and RF audit
+`BATTERY CELL / BMS PART NUMBER = TBD`
 
-The project footprint `JuanFi_Footprints:Seeed_XIAO_ESP32C3_BAT` has 16 pads: 14 castellated pads plus two underside battery pads. The official Seeed documentation confirms the XIAO ESP32-C3 module is 21 × 17.8 mm, uses the D0–D10/3V3/GND/5V pinout, and supports an external antenna. The project footprint’s exact castellated geometry, USB orientation, underside BAT pad coordinates, courtyard, Pin-1 marking, and antenna/U.FL mechanical reference still require comparison against the official DXF/bottom-pad/KiCad resource; no arbitrary antenna keepout is approved.
-
-U.FL requirements: provide connector access and coax bend clearance; keep the external antenna/coax away from U2, L1, D1, and SW copper; do not route high-current boost copper beneath the antenna or impose an unverified keepout dimension.
-
-## Net classes
-
-- `LOGIC`: 0.25 mm track, 0.20 mm clearance, 0.60/0.30 mm via; coin/GPIO logic nets.
-- `PWR_3V3`: 0.40 mm track, 0.20 mm clearance, 0.60/0.30 mm via; `+3V3`.
-- `PWR_12V`: 0.60 mm track, 0.25 mm clearance, 0.70/0.35 mm via; `+12V_BOOST`, `+12V_COIN`.
-- `PWR_BAT_BOOST`: 1.00 mm track, 0.25 mm clearance, 0.80/0.40 mm via; `VBAT_RAW`, `VBAT_PROT`, `BOOST_IN`.
+Required before low-battery approval: nominal voltage, full-charge voltage, recommended discharge cutoff, protection cutoff, maximum continuous discharge, and pulse discharge capability.
 
 ## ERC
 
 - Errors: **0**.
-- Warnings: **2** — legacy U1 D9 bidirectional/power-output interaction; U5 footprint field intentionally unresolved. Neither was suppressed.
-- Report: [`erc_report_rev-b1.json`](erc_report_rev-b1.json).
+- Warning 1: U1 D9 bidirectional/power-output interaction — **JUSTIFIED / legacy warning; not suppressed**.
+- Warning 2: U5 footprint unresolved — **BLOCKER**.
 
-## PCB status and blockers
+Report: [`erc_report_rev-b2.json`](erc_report_rev-b2.json).
 
-No schematic-to-PCB synchronization, Edge.Cuts, mounting holes, placement, or routing was performed. Mechanical inputs still required: board width/height, enclosure envelope, mounting-hole coordinates, USB access, coin connector position, service-header position, and U.FL/antenna access. A development-board envelope may be defined later only with explicit user approval.
+## PCB status
 
-Exact blockers:
-
-1. Import and inspect authoritative TPS2116DRLR SOT-5X3/DRL CAD footprint; U5 currently has a TBD footprint.
-2. Resolve and physically audit the KiCad `D_SOD-123F` library footprint for D1.
-3. Complete official Seeed DXF/bottom-pad/KiCad comparison for the XIAO footprint and define U.FL mechanical constraints.
-4. Establish protected LiPo cutoff voltage and final TPS61085 load/current/thermal limits.
-
-## Bench verification
-
-Measure TP1 `VBUS_USB_5V`, TP2 `VBAT_PROT`, TP3 `+12V_BOOST`, TP4 `+12V_COIN`, TP5 `+3V3`, TP6 GND, TP7 `COIN_OUT_RAW`, TP8 `COIN_OPTO_IN`, TP9 `COIN_LOGIC`, TP10 `STATUS_LED`, and TP11 `BOOST_IN`. Test USB-only, battery-only, USB removal with battery connected (scope minimum voltage/transient/recovery and reset behavior), and coin pulse polarity/width/amplitude/edge quality.
+No PCB synchronization, Edge.Cuts, placement, mounting holes, or routing was performed.
 
 ## Sources
 
+- [Seeed XIAO ESP32-C3 v1.3 schematic](https://files.seeedstudio.com/wiki/XIAO_WiFi/Resources/XIAO_ESP32C3_v1.3_SCH_260116.pdf)
+- [Seeed XIAO ESP32-C3 resources](https://wiki.seeedstudio.com/XIAO_ESP32C3_Getting_Started/)
 - [TI TPS2116 datasheet](https://www.ti.com/lit/ds/symlink/tps2116.pdf)
-- [TI TPS2116 product page](https://www.ti.com/product/TPS2116)
-- [TI TPS61085 datasheet](https://www.ti.com/lit/ds/symlink/tps61085.pdf)
-- [Seeed XIAO ESP32-C3 official documentation](https://wiki.seeedstudio.com/XIAO_ESP32C3_Getting_Started/)
 
 ## Git
 
 - Branch: `rev-b-power-conditioning`
-- Starting commit: `8b47f2c`
-- Rev-B.1 commit: to be recorded after final verification.
+- Starting commit: `9a15a75`
+- Rev-B.2 commit: to be recorded after final verification.

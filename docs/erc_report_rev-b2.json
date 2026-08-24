@@ -1,0 +1,16 @@
+[
+  {
+    "description": "Pins of type Bidirectional and Power output are connected: Symbol U1 Pin 10 [D9/GPIO9, Bidirectional, Line]",
+    "severity": "warning",
+    "sheet": "/",
+    "x": 0.7366,
+    "y": 0.8128
+  },
+  {
+    "description": "The current configuration does not include the footprint library '': Symbol U5 [TPS2116_DRLR]",
+    "severity": "warning",
+    "sheet": "/",
+    "x": 0.9525,
+    "y": 0.6731
+  }
+]

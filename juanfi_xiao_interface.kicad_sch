@@ -6447,228 +6447,701 @@
 			)
 			(embedded_fonts no)
 		)
-	
-		(symbol
-		  "JuanFi_XIAO:TPS2116_DRLR"
-		  (pin_names
-		    (offset 1.016)
-		  )
-		  (exclude_from_sim no)
-		  (in_bom yes)
-		  (on_board yes)
-		  (in_pos_files yes)
-		  (duplicate_pin_numbers_are_jumpers no)
-		  (property "Reference" "U"
-		    (at 0 10.1600 0)
-		    (show_name no)
-		    (do_not_autoplace no)
-		    (effects
-		      (font
-		        (size 1.27 1.27)
-		      )
-		    )
-		  )
-		  (property "Value" "TPS2116 USB-PRIORITY POWER MUX"
-		    (at 0 -7.6200 0)
-		    (show_name no)
-		    (do_not_autoplace no)
-		    (effects
-		      (font
-		        (size 1.27 1.27)
-		      )
-		    )
-		  )
-		  (property "Footprint" ""
-		    (at 0 0 0)
-		    (show_name no)
-		    (do_not_autoplace no)
-		    (hide yes)
-		    (effects
-		      (font
-		        (size 1.27 1.27)
-		      )
-		    )
-		  )
-		  (property "Datasheet" ""
-		    (at 0 0 0)
-		    (show_name no)
-		    (do_not_autoplace no)
-		    (hide yes)
-		    (effects
-		      (font
-		        (size 1.27 1.27)
-		      )
-		    )
-		  )
-		  (property "Description" ""
-		    (at 0 0 0)
-		    (show_name no)
-		    (do_not_autoplace no)
-		    (hide yes)
-		    (effects
-		      (font
-		        (size 1.27 1.27)
-		      )
-		    )
-		  )
-		  (symbol "TPS2116_DRLR_0_1"
-		    (rectangle
-		      (start -8.8900 -5.0800)
-		      (end 8.8900 7.6200)
-		      (stroke
-		        (width 0.254)
-		        (type default)
-		      )
-		      (fill
-		        (type background)
-		      )
-		    )
-		    (pin power_in line
-		      (at 0 -7.62 90)
-		      (length 2.54)
-		      (name "GND"
-		        (effects
-		          (font
-		            (size 1.27 1.27)
-		          )
-		        )
-		      )
-		      (number "1"
-		        (effects
-		          (font
-		            (size 1.27 1.27)
-		          )
-		        )
-		      )
-		    )
-		    (pin passive line
-		      (at 11.43 2.54 180)
-		      (length 2.54)
-		      (name "VOUT"
-		        (effects
-		          (font
-		            (size 1.27 1.27)
-		          )
-		        )
-		      )
-		      (number "2"
-		        (effects
-		          (font
-		            (size 1.27 1.27)
-		          )
-		        )
-		      )
-		    )
-		    (pin power_in line
-		      (at -11.43 2.54 0)
-		      (length 2.54)
-		      (name "VIN1"
-		        (effects
-		          (font
-		            (size 1.27 1.27)
-		          )
-		        )
-		      )
-		      (number "3"
-		        (effects
-		          (font
-		            (size 1.27 1.27)
-		          )
-		        )
-		      )
-		    )
-		    (pin input line
-		      (at 11.43 0 180)
-		      (length 2.54)
-		      (name "PR1"
-		        (effects
-		          (font
-		            (size 1.27 1.27)
-		          )
-		        )
-		      )
-		      (number "4"
-		        (effects
-		          (font
-		            (size 1.27 1.27)
-		          )
-		        )
-		      )
-		    )
-		    (pin input line
-		      (at 11.43 -2.54 180)
-		      (length 2.54)
-		      (name "MODE"
-		        (effects
-		          (font
-		            (size 1.27 1.27)
-		          )
-		        )
-		      )
-		      (number "5"
-		        (effects
-		          (font
-		            (size 1.27 1.27)
-		          )
-		        )
-		      )
-		    )
-		    (pin power_in line
-		      (at -11.43 -2.54 0)
-		      (length 2.54)
-		      (name "VIN2"
-		        (effects
-		          (font
-		            (size 1.27 1.27)
-		          )
-		        )
-		      )
-		      (number "6"
-		        (effects
-		          (font
-		            (size 1.27 1.27)
-		          )
-		        )
-		      )
-		    )
-		    (pin passive line
-		      (at 11.43 5.08 180)
-		      (length 2.54)
-		      (name "VOUT"
-		        (effects
-		          (font
-		            (size 1.27 1.27)
-		          )
-		        )
-		      )
-		      (number "7"
-		        (effects
-		          (font
-		            (size 1.27 1.27)
-		          )
-		        )
-		      )
-		    )
-		    (pin open_collector line
-		      (at 0 10.16 270)
-		      (length 2.54)
-		      (name "ST"
-		        (effects
-		          (font
-		            (size 1.27 1.27)
-		          )
-		        )
-		      )
-		      (number "8"
-		        (effects
-		          (font
-		            (size 1.27 1.27)
-		          )
-		        )
-		      )
-		    )
-		  )
-		  (embedded_fonts no)
+		(symbol "JuanFi_XIAO:TPS2116_DRLR"
+			(pin_names
+				(offset 1.016)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "U"
+				(at 0 10.1600 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "TPS2116 USB-PRIORITY POWER MUX"
+				(at 0 -7.6200 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "TPS2116_DRLR_0_1"
+				(rectangle
+					(start -8.8900 -5.0800)
+					(end 8.8900 7.6200)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type background)
+					)
+				)
+				(pin power_in line
+					(at 0 -7.62 90)
+					(length 2.54)
+					(name "GND"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 11.43 2.54 180)
+					(length 2.54)
+					(name "VOUT"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin power_in line
+					(at -11.43 2.54 0)
+					(length 2.54)
+					(name "VIN1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at 11.43 0 180)
+					(length 2.54)
+					(name "PR1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "4"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at 11.43 -2.54 180)
+					(length 2.54)
+					(name "MODE"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "5"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin power_in line
+					(at -11.43 -2.54 0)
+					(length 2.54)
+					(name "VIN2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "6"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 11.43 5.08 180)
+					(length 2.54)
+					(name "VOUT"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "7"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin open_collector line
+					(at 0 10.16 270)
+					(length 2.54)
+					(name "ST"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "8"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "Connector:USB_C_Receptacle_PowerOnly_6P"
+			(pin_names
+				(offset 1.016)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "J"
+				(at 0 16.51 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify bottom)
+				)
+			)
+			(property "Value" "USB_C_Receptacle_PowerOnly_6P"
+				(at 0 13.97 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify bottom)
+				)
+			)
+			(property "Footprint" ""
+				(at 3.81 2.54 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" "https://www.usb.org/sites/default/files/documents/usb_type-c.zip"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "USB Power-Only 6P Type-C Receptacle connector"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "usb universal serial bus type-C power-only charging-only 6P 6C"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "USB*C*Receptacle*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "USB_C_Receptacle_PowerOnly_6P_0_0"
+				(rectangle
+					(start -0.254 -12.7)
+					(end 0.254 -11.684)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(rectangle
+					(start 10.16 7.874)
+					(end 9.144 7.366)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(rectangle
+					(start 10.16 -4.826)
+					(end 9.144 -5.334)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(rectangle
+					(start 10.16 -7.366)
+					(end 9.144 -7.874)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "USB_C_Receptacle_PowerOnly_6P_0_1"
+				(rectangle
+					(start -10.16 12.7)
+					(end 10.16 -12.7)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type background)
+					)
+				)
+				(polyline
+					(pts
+						(xy -8.89 -1.27)
+						(xy -8.89 6.35)
+					)
+					(stroke
+						(width 0.508)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(rectangle
+					(start -7.62 -1.27)
+					(end -6.35 6.35)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type outline)
+					)
+				)
+				(arc
+					(start -7.62 6.35)
+					(mid -6.985 6.9823)
+					(end -6.35 6.35)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(arc
+					(start -7.62 6.35)
+					(mid -6.985 6.9823)
+					(end -6.35 6.35)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type outline)
+					)
+				)
+				(arc
+					(start -8.89 6.35)
+					(mid -6.985 8.2467)
+					(end -5.08 6.35)
+					(stroke
+						(width 0.508)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(arc
+					(start -5.08 -1.27)
+					(mid -6.985 -3.1667)
+					(end -8.89 -1.27)
+					(stroke
+						(width 0.508)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(arc
+					(start -6.35 -1.27)
+					(mid -6.985 -1.9023)
+					(end -7.62 -1.27)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(arc
+					(start -6.35 -1.27)
+					(mid -6.985 -1.9023)
+					(end -7.62 -1.27)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type outline)
+					)
+				)
+				(polyline
+					(pts
+						(xy -5.08 6.35)
+						(xy -5.08 -1.27)
+					)
+					(stroke
+						(width 0.508)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(circle
+					(center -2.54 3.683)
+					(radius 0.635)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type outline)
+					)
+				)
+				(polyline
+					(pts
+						(xy -1.27 6.858)
+						(xy 0 9.398)
+						(xy 1.27 6.858)
+						(xy -1.27 6.858)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type outline)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0 0.508)
+						(xy 2.54 3.048)
+						(xy 2.54 4.318)
+					)
+					(stroke
+						(width 0.508)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0 -0.762)
+						(xy -2.54 1.778)
+						(xy -2.54 3.048)
+					)
+					(stroke
+						(width 0.508)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0 -3.302)
+						(xy 0 6.858)
+					)
+					(stroke
+						(width 0.508)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(circle
+					(center 0 -3.302)
+					(radius 1.27)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type outline)
+					)
+				)
+				(rectangle
+					(start 1.905 4.318)
+					(end 3.175 5.588)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type outline)
+					)
+				)
+			)
+			(symbol "USB_C_Receptacle_PowerOnly_6P_1_1"
+				(pin bidirectional line
+					(at 15.24 -5.08 180)
+					(length 5.08)
+					(name "CC1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "A5"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 15.24 7.62 180)
+					(length 5.08)
+					(name "VBUS"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "A9"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 0 -17.78 90)
+					(length 5.08)
+					(name "GND"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "A12"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin bidirectional line
+					(at 15.24 -7.62 180)
+					(length 5.08)
+					(name "CC2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "B5"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 15.24 7.62 180)
+					(length 5.08)
+					(hide yes)
+					(name "VBUS"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "B9"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 0 -17.78 90)
+					(length 5.08)
+					(hide yes)
+					(name "GND"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "B12"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -7.62 -17.78 90)
+					(length 5.08)
+					(name "SHIELD"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "SH"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
 		)
 	)
 	(junction
@@ -8270,6 +8743,123 @@
 		)
 		(uuid "86c1a187-5c9d-4ff4-9e12-0cd4df9eb524")
 	)
+	(text "A2: TPS2116 USB-PRIMARY / LiPo-BACKUP POWER MUX (U5)"
+		(at 74.93 56 0)
+		(effects
+			(font
+				(size 1 1)
+			)
+		)
+		(uuid "815f4e95-35c1-4225-a334-a46e3c256393")
+	)
+	(text "U5: VIN1=VBUS_USB_5V; VIN2=VBAT_PROT; VOUT=BOOST_IN; MODE=VIN1 priority."
+		(at 74.93 58.5 0)
+		(effects
+			(font
+				(size 0.75 0.75)
+			)
+		)
+		(uuid "0ff9e90c-ec99-4b5f-855c-87fe729a4b76")
+	)
+	(text "PR1 divider: R11=33k 1% / R12=10k 1%; VREF=0.92/1.00/1.08V; VSW nominal=4.30V."
+		(at 74.93 60.5 0)
+		(effects
+			(font
+				(size 0.75 0.75)
+			)
+		)
+		(uuid "1a61c824-e24a-434f-bc81-adc6fef3d0aa")
+	)
+	(text "TPS2116DRLR: 1 GND, 2/7 VOUT, 3 VIN1, 4 PR1, 5 MODE, 6 VIN2, 8 ST NC."
+		(at 74.93 62 0)
+		(effects
+			(font
+				(size 0.75 0.75)
+			)
+		)
+		(uuid "a2544e33-869b-47a3-96ca-7ca3cb891bf8")
+	)
+	(text "TPS2116 SOT-5X3/DRL footprint: authoritative CAD import required before PCB synchronization."
+		(at 74.93 64 0)
+		(effects
+			(font
+				(size 0.75 0.75)
+			)
+		)
+		(uuid "3dba78ee-052a-4c70-bc18-49e607017746")
+	)
+	(text "TPS61085 load rating is NOT established by the TI example; validate board current/thermal limits separately."
+		(at 145 168 0)
+		(effects
+			(font
+				(size 0.75 0.75)
+			)
+		)
+		(uuid "e43fe23c-0621-4286-94b4-474fed3eb233")
+	)
+	(text "GPIO2 / D0 is boot-sensitive; service/debug circuitry must not force an invalid level during reset."
+		(at 240 188 0)
+		(effects
+			(font
+				(size 0.72 0.72)
+			)
+		)
+		(uuid "fda33c6b-82f4-4b1d-ac6b-859f3a974178")
+	)
+	(text "A1 REV-B.2: DEDICATED SYSTEM USB-C POWER SINK (>=2A)"
+		(at 15.24 10.16 0)
+		(effects
+			(font
+				(size 1 1)
+			)
+		)
+		(uuid "b29e6de0-6ef6-474b-af1d-010bd9309117")
+	)
+	(text "J4 VBUS -> SYS_USB_5V; CC1/CC2 each 5.1k to GND; D6 VBUS TVS/ESD; C18/C19 input bypass."
+		(at 15.24 12.7 0)
+		(effects
+			(font
+				(size 0.72 0.72)
+			)
+		)
+		(uuid "69ac8091-50f3-432d-9b4d-cb5cd13811d1")
+	)
+	(text "SYS_USB_5V -> U5 VIN1 directly. D5 anode=SYS_USB_5V, cathode=XIAO VBUS; XIAO programming USB cannot backfeed SYS_USB_5V."
+		(at 74.93 52.5 0)
+		(effects
+			(font
+				(size 0.72 0.72)
+			)
+		)
+		(uuid "b59ea80a-f498-4670-a60d-c9ac410ad4b0")
+	)
+	(text "XIAO USB-C VBUS path includes Seeed F1 6V/500mA fuse; do not use XIAO VBUS as the system boost source."
+		(at 15.24 43.18 0)
+		(effects
+			(font
+				(size 0.72 0.72)
+			)
+		)
+		(uuid "1424beef-bb26-41b7-9f59-6448448b1cf1")
+	)
+	(text "U5 ST is open-drain; R15=10k pull-up to +3V3; TP12=PWR_SRC_STATUS. No boot-sensitive GPIO connection."
+		(at 101.6 79 0)
+		(effects
+			(font
+				(size 0.72 0.72)
+			)
+		)
+		(uuid "c00eefff-ce31-40c4-860d-90c37e06e11e")
+	)
+	(text "BATTERY CELL / BMS PART NUMBER = TBD. Record nominal/full-charge/cutoff/protection/current/pulse ratings before low-battery approval."
+		(at 145 192 0)
+		(effects
+			(font
+				(size 0.72 0.72)
+			)
+		)
+		(uuid "1b3d7c05-fb4a-4ae3-a555-2fd5464312cf")
+	)
 	(label "VBAT_PROT"
 		(at 68.58 31.75 0)
 		(effects
@@ -8750,16 +9340,6 @@
 		)
 		(uuid "c4590757-6fe6-4275-b6d4-cc26e5b868b5")
 	)
-	(label "VBUS_USB_5V"
-		(at 83.82 64.77 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "92d14bec-ae3f-4f3e-9478-8f98b0be4261")
-	)
 	(label "VBAT_PROT"
 		(at 83.82 69.85 0)
 		(effects
@@ -8769,16 +9349,6 @@
 			(justify left bottom)
 		)
 		(uuid "2f3c2447-354b-4cc3-af30-0df37b48b00a")
-	)
-	(label "VBUS_USB_5V"
-		(at 106.68 69.85 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "a4fe0ac6-11c7-4537-b538-2ad91b57988a")
 	)
 	(label "BOOST_IN"
 		(at 106.68 64.77 0)
@@ -8799,16 +9369,6 @@
 			(justify left bottom)
 		)
 		(uuid "6b763dab-fb3f-4119-a12a-04468dc53d86")
-	)
-	(label "VBUS_USB_5V"
-		(at 73.66 63.5 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "77635647-396b-4693-ba2a-7b003628be31")
 	)
 	(label "GND"
 		(at 73.66 71.12 0)
@@ -8850,16 +9410,6 @@
 		)
 		(uuid "80444bab-b189-40a4-8a01-05ae0c709452")
 	)
-	(label "VBUS_USB_5V"
-		(at 113.03 67.31 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "5a328e77-d752-495c-b107-93cf6a36ed75")
-	)
 	(label "TPS2116_PR1"
 		(at 120.65 67.31 0)
 		(effects
@@ -8900,41 +9450,266 @@
 		)
 		(uuid "63d32c6f-0a53-403f-aded-5ec932431d96")
 	)
-  (text "A2: TPS2116 USB-PRIMARY / LiPo-BACKUP POWER MUX (U5)"
-    (at 74.93 56 0)
-    (effects (font (size 1 1)))
-    (uuid "815f4e95-35c1-4225-a334-a46e3c256393")
-  )
-  (text "U5: VIN1=VBUS_USB_5V; VIN2=VBAT_PROT; VOUT=BOOST_IN; MODE=VIN1 priority."
-    (at 74.93 58.5 0)
-    (effects (font (size 0.75 0.75)))
-    (uuid "0ff9e90c-ec99-4b5f-855c-87fe729a4b76")
-  )
-  (text "PR1 divider: R11=33k 1% / R12=10k 1%; VREF=0.92/1.00/1.08V; VSW nominal=4.30V."
-    (at 74.93 60.5 0)
-    (effects (font (size 0.75 0.75)))
-    (uuid "1a61c824-e24a-434f-bc81-adc6fef3d0aa")
-  )
-  (text "TPS2116DRLR: 1 GND, 2/7 VOUT, 3 VIN1, 4 PR1, 5 MODE, 6 VIN2, 8 ST NC."
-    (at 74.93 62 0)
-    (effects (font (size 0.75 0.75)))
-    (uuid "a2544e33-869b-47a3-96ca-7ca3cb891bf8")
-  )
-  (text "TPS2116 SOT-5X3/DRL footprint: authoritative CAD import required before PCB synchronization."
-    (at 74.93 64 0)
-    (effects (font (size 0.75 0.75)))
-    (uuid "3dba78ee-052a-4c70-bc18-49e607017746")
-  )
-  (text "TPS61085 load rating is NOT established by the TI example; validate board current/thermal limits separately."
-    (at 145 168 0)
-    (effects (font (size 0.75 0.75)))
-    (uuid "e43fe23c-0621-4286-94b4-474fed3eb233")
-  )
-  (text "GPIO2 / D0 is boot-sensitive; service/debug circuitry must not force an invalid level during reset."
-    (at 240 188 0)
-    (effects (font (size 0.72 0.72)))
-    (uuid "fda33c6b-82f4-4b1d-ac6b-859f3a974178")
-  )
+	(label "SYS_USB_5V"
+		(at 83.82 64.77 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "bf9b242e-2493-4a34-a370-e7f828e0e520")
+	)
+	(label "SYS_USB_5V"
+		(at 106.68 69.85 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "78f3bb40-97d2-4d97-b791-99b1062d9368")
+	)
+	(label "SYS_USB_5V"
+		(at 113.03 67.31 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "050667e9-7dbb-46d8-a184-299190414a59")
+	)
+	(label "SYS_USB_5V"
+		(at 73.66 63.5 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "984c7a4a-b406-4614-98ea-f7860f564635")
+	)
+	(label "SYS_USB_5V"
+		(at 35.56 15.24 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "6b813783-3d35-4160-ab8a-e86e8b343c1c")
+	)
+	(label "GND"
+		(at 20.32 40.64 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "04242380-0f80-4dfa-92e3-7e42061d6b9f")
+	)
+	(label "GND"
+		(at 12.7 40.64 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "192f8e12-3334-4866-9e05-cf7f33e79ace")
+	)
+	(label "USB_CC1"
+		(at 35.56 27.94 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "92976245-dce2-41f2-8440-10f5a8cead67")
+	)
+	(label "USB_CC1"
+		(at 45.72 24.13 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "a0db299e-822a-4a3e-9e45-dd9d90f4d92c")
+	)
+	(label "GND"
+		(at 45.72 31.75 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "40453666-98f9-4c23-a523-95bcfbdbbd7a")
+	)
+	(label "USB_CC2"
+		(at 35.56 30.48 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "0cae29cd-df3d-4c73-bdce-f99a086518bc")
+	)
+	(label "USB_CC2"
+		(at 45.72 26.67 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "e25c12bd-d828-44c4-9d79-7b632cbcb7aa")
+	)
+	(label "GND"
+		(at 45.72 34.29 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "396e15fb-6a29-4a8a-ab63-702a32c46839")
+	)
+	(label "SYS_USB_5V"
+		(at 41.91 20.32 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "e30fd04b-5021-4566-b22a-1095c098c007")
+	)
+	(label "GND"
+		(at 49.53 20.32 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "e59e2347-7829-4aa4-a9f9-d50a11912565")
+	)
+	(label "SYS_USB_5V"
+		(at 45.72 11.43 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "cf6307d6-56c3-4923-b717-6078b20d6207")
+	)
+	(label "GND"
+		(at 45.72 19.05 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "1d2dae27-4a9f-4b1c-8322-601f92769d08")
+	)
+	(label "SYS_USB_5V"
+		(at 55.88 11.43 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "c3f5a9d3-841f-4eb9-b7f6-f5e942ca4b31")
+	)
+	(label "GND"
+		(at 55.88 19.05 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "296cba82-31d7-4ca0-a226-3aec775fb32c")
+	)
+	(label "PWR_SRC_STATUS"
+		(at 111.76 67.31 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "5d848f47-e9b6-44db-966b-f6a675571037")
+	)
+	(label "SYS_USB_5V"
+		(at 66.04 15.24 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "8339935e-5954-4927-85d4-5d4f8b66bb19")
+	)
+	(label "+3V3"
+		(at 116.84 68.58 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "dd20fc7f-2723-410c-9289-22fd48f28b2d")
+	)
+	(label "PWR_SRC_STATUS"
+		(at 116.84 76.2 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "e9e1619f-9517-4ba4-98c7-a87506d1d350")
+	)
+	(label "PWR_SRC_STATUS"
+		(at 95.25 57.15 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "72a97851-a5bc-4d42-bd1e-2880094b1897")
+	)
+	(label "VBUS_USB_5V"
+		(at 50.8 64.77 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "737034d3-9f7d-4cb5-8b96-6140d19bfd39")
+	)
+	(label "SYS_USB_5V"
+		(at 58.42 64.77 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "16ec8a0f-55aa-4954-921f-3aec137fca06")
+	)
 	(symbol
 		(lib_id "Device:Battery_Cell")
 		(at 17.78 34.29 270)
@@ -13778,7 +14553,7 @@
 				)
 			)
 		)
-		(property "Value" "33k 1% PR1 TOP"
+		(property "Value" "30.1k 1% PR1 TOP"
 			(at 116.84 67.31 90)
 			(effects
 				(font
@@ -13859,6 +14634,574 @@
 			(project "juanfi_xiao_interface"
 				(path "/7c484fbf-3008-409b-8f6a-61ff4ed2558d"
 					(reference "R12")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Connector:USB_C_Receptacle_PowerOnly_6P")
+		(at 20.32 22.86 0)
+		(unit 1)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "e2d28cd1-809c-45f3-9930-08e920346a4b")
+		(property "Reference" "J4"
+			(at 20.32 6.35 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify bottom)
+			)
+		)
+		(property "Value" "SYSTEM USB-C POWER INPUT (>=2A)"
+			(at 20.32 8.89 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify bottom)
+			)
+		)
+		(property "Footprint" "Connector_USB:USB_C_Receptacle_GCT_USB4125-xx-x_6P_TopMnt_Horizontal"
+			(at 20.32 22.86 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 20.32 22.86 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(instances
+			(project "juanfi_xiao_interface"
+				(path "/7c484fbf-3008-409b-8f6a-61ff4ed2558d"
+					(reference "J4")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 45.72 27.94 0)
+		(unit 1)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "e7ec8924-743d-4ce1-a7f2-8c9f50136b06")
+		(property "Reference" "R13"
+			(at 47.752 27.94 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "5.1k CC1 SINK"
+			(at 45.72 27.94 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+			(at 45.72 27.94 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 45.72 27.94 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(instances
+			(project "juanfi_xiao_interface"
+				(path "7c484fbf-3008-409b-8f6a-61ff4ed2558d"
+					(reference "R13")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 45.72 30.48 0)
+		(unit 1)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "8375385c-9b85-4eae-bdd5-0c9ac6fc2d06")
+		(property "Reference" "R14"
+			(at 47.752 30.48 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "5.1k CC2 SINK"
+			(at 45.72 30.48 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+			(at 45.72 30.48 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 45.72 30.48 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(instances
+			(project "juanfi_xiao_interface"
+				(path "7c484fbf-3008-409b-8f6a-61ff4ed2558d"
+					(reference "R14")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:D")
+		(at 54.61 64.77 0)
+		(unit 1)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "b38deb71-12b2-440b-a070-5f8e841599b8")
+		(property "Reference" "D5"
+			(at 54.61 62.23 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "SCHOTTKY XIAO VBUS ISOLATION >=2A, MPN TBD"
+			(at 54.61 67.31 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Diode_SMD:D_SMA"
+			(at 54.61 64.77 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 54.61 64.77 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(instances
+			(project "juanfi_xiao_interface"
+				(path "7c484fbf-3008-409b-8f6a-61ff4ed2558d"
+					(reference "D5")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:D_TVS")
+		(at 45.72 20.32 0)
+		(unit 1)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "c9304285-afd4-4ab8-a7ad-3a91fd56dac7")
+		(property "Reference" "D6"
+			(at 45.72 17.78 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "USB VBUS TVS/ESD, MPN TBD"
+			(at 45.72 22.86 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Diode_SMD:D_SMA"
+			(at 45.72 20.32 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 45.72 20.32 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(instances
+			(project "juanfi_xiao_interface"
+				(path "7c484fbf-3008-409b-8f6a-61ff4ed2558d"
+					(reference "D6")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:C_Polarized")
+		(at 45.72 15.24 0)
+		(unit 1)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "b959f288-f97f-4523-97e2-60965d8eb12b")
+		(property "Reference" "C18"
+			(at 46.355 12.7 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "10uF 10V SYS USB BULK"
+			(at 46.355 17.78 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric"
+			(at 45.72 15.24 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 45.72 15.24 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(instances
+			(project "juanfi_xiao_interface"
+				(path "7c484fbf-3008-409b-8f6a-61ff4ed2558d"
+					(reference "C18")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:C")
+		(at 55.88 15.24 0)
+		(unit 1)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "0d49d9a3-9c24-4621-8f0d-2ccbcdbf7890")
+		(property "Reference" "C19"
+			(at 56.515 12.7 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "100nF 10V SYS USB BYPASS"
+			(at 56.515 17.78 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
+			(at 55.88 15.24 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 55.88 15.24 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(instances
+			(project "juanfi_xiao_interface"
+				(path "7c484fbf-3008-409b-8f6a-61ff4ed2558d"
+					(reference "C19")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Connector:TestPoint")
+		(at 111.76 67.31 0)
+		(unit 1)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "f39db6a0-fe82-4bfe-9d46-78e4f4eee065")
+		(property "Reference" "TP12"
+			(at 111.76 60.452 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "PWR_SRC_STATUS"
+			(at 111.76 62.23 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "TestPoint:TestPoint_Pad_D1.5mm"
+			(at 111.76 67.31 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 111.76 67.31 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(instances
+			(project "juanfi_xiao_interface"
+				(path "7c484fbf-3008-409b-8f6a-61ff4ed2558d"
+					(reference "TP12")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Connector:TestPoint")
+		(at 66.04 15.24 0)
+		(unit 1)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "3ae360bb-ba13-4dc2-9c5d-fc7ced57168a")
+		(property "Reference" "TP13"
+			(at 66.04 8.382 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "SYS_USB_5V"
+			(at 66.04 10.16 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "TestPoint:TestPoint_Pad_D1.5mm"
+			(at 66.04 15.24 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 66.04 15.24 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(instances
+			(project "juanfi_xiao_interface"
+				(path "7c484fbf-3008-409b-8f6a-61ff4ed2558d"
+					(reference "TP13")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 116.84 72.39 0)
+		(unit 1)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "1aeb7da3-44e7-419c-b090-ec50673366c2")
+		(property "Reference" "R15"
+			(at 118.872 72.39 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "10k STATUS PULL-UP"
+			(at 116.84 72.39 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+			(at 116.84 72.39 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 116.84 72.39 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(instances
+			(project "juanfi_xiao_interface"
+				(path "/7c484fbf-3008-409b-8f6a-61ff4ed2558d"
+					(reference "R15")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:PWR_FLAG")
+		(at 66.04 15.24 0)
+		(unit 1)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "59d100d7-63d9-418f-985f-fe5485b412ad")
+		(property "Reference" "#PWR036"
+			(at 66.04 13.335 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "PWR_FLAG"
+			(at 66.04 11.43 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 66.04 15.24 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 66.04 15.24 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(instances
+			(project "juanfi_xiao_interface"
+				(path "/7c484fbf-3008-409b-8f6a-61ff4ed2558d"
+					(reference "#PWR036")
 					(unit 1)
 				)
 			)

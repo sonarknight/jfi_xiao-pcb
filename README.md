@@ -1,30 +1,36 @@
 # JuanFi XIAO Interface — LLM Handoff
 
-This is the KiCad 10 `juanfi_xiao_interface` project. The active engineering branch is `rev-b-power-conditioning`; the current work is the Rev-B.1 pre-layout power-mux gate.
+KiCad 10 project: `juanfi_xiao_interface`. Active branch: `rev-b-power-conditioning`.
 
-## Current release status
+## Rev-B.2 status
 
-- Schematic: Rev-B.1 power-mux changes applied.
-- PCB: intentionally unsynchronized, empty, and not fabrication-ready; no `Edge.Cuts`, placement, or routing.
-- ERC: 0 errors; 2 warnings (legacy U1 bidirectional/power-output warning and the intentionally unresolved U5 footprint).
-- Release: BLOCKED pending authoritative TPS2116 DRL footprint import, D1 standard-footprint physical audit, and XIAO footprint dimensional/RF verification.
+The schematic now uses a dedicated USB-C system power input:
 
-## Functional architecture
+`J4 SYS_USB_5V → U5 TPS2116 VIN1 → BOOST_IN → U2 TPS61085`
 
-1. Protected 1S LiPo: `BT1 → J1 → F1 → Q1 → VBAT_PROT`, with XIAO `BAT+` remaining on the protected rail.
-2. USB-primary power mux: `VBUS_USB_5V → U5 VIN1`; `VBAT_PROT → U5 VIN2`; `U5 VOUT → BOOST_IN`.
-3. TPS61085 boost: `BOOST_IN → U2 → +12V_BOOST → FB1 → +12V_COIN`.
-4. Coin conditioning: Allan selector → protection/bridge → `U3 PC817C` → `COIN_OPTO_IN` → `U4 74LVC1G14` → `R10/C14` → `COIN_LOGIC`.
-5. XIAO firmware mapping is preserved: coin input GPIO4 / D2 / `COIN_LOGIC`; status LED GPIO10 / D10 / `STATUS_LED`.
+The XIAO USB path is not used as the boost source because Seeed’s v1.3 schematic includes a `6V_500mA_Fuse`. System USB powers the XIAO through D5, which blocks reverse current from the XIAO programming connector. CC sink resistors, VBUS TVS, input capacitors, TP13, and TP12 power-source status were added.
 
-## Rev-B.1 power-mux details
+ERC: 0 errors. PCB synchronization remains blocked by the unresolved TPS2116 footprint and the demonstrated mismatch between the custom XIAO footprint and the official Seeed footprint.
 
-`U5` uses the TI TPS2116 pinout: pin 1 GND, pins 2 and 7 VOUT, pin 3 VIN1, pin 4 PR1, pin 5 MODE, pin 6 VIN2, and pin 8 open-drain ST (NC in this design). MODE is tied to VIN1 for priority mode. R11/R12 are 33 kΩ / 10 kΩ, 1%, setting a nominal 4.30 V USB switchover threshold.
+## Important nets
 
-The TPS2116 footprint is deliberately marked TBD until an authoritative DRL CAD footprint is imported and checked. Do not synchronize the PCB while that field is unresolved.
+- `SYS_USB_5V`: dedicated carrier USB-C source and TPS2116 VIN1.
+- `VBUS_USB_5V`: isolated XIAO 5V/VBUS rail.
+- `VBAT_PROT`: protected battery and XIAO BAT+.
+- `BOOST_IN`: TPS2116 output and TPS61085 input.
+- `PWR_SRC_STATUS`: TPS2116 ST with R15 pull-up and TP12.
 
-## Working rules
+## Firmware mappings
 
-Use KiCad/Konnect operations for `.kicad_sch`, `.kicad_pcb`, `.kicad_pro`, `.kicad_sym`, `.kicad_mod`, and library-table changes. Preserve UUIDs and existing connectivity. Do not start PCB placement or routing without verified mechanical requirements.
+- Coin input: GPIO4 / XIAO D2 / `COIN_LOGIC`.
+- Status LED: GPIO10 / XIAO D10 / `STATUS_LED`.
+- GPIO2 / D0 remains boot-sensitive.
 
-See [`docs/rev-b_engineering_report.md`](docs/rev-b_engineering_report.md) for the release-gate evidence, calculations, blockers, and test plan.
+## Release blockers
+
+1. Import/accept an authoritative TPS2116DRLR SOT-5X3/DRL footprint.
+2. Replace or formally approve the custom XIAO footprint against Seeed’s official 22-pad footprint and bottom-pad data.
+3. Select the actual battery cell/BMS part and record cutoff/current ratings.
+4. Define board mechanical constraints before Edge.Cuts or layout.
+
+See [`docs/rev-b_engineering_report.md`](docs/rev-b_engineering_report.md) for evidence, calculations, footprint comparison, ERC classification, and sources.
