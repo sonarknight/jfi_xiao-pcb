@@ -1,0 +1,11 @@
+# KiCad user/session files
+*.kicad_prl
+~*.lck
+
+# KiCad backups and autosaves
+*-backups/
+*.bak
+*.bck
+*.kicad_sch-bak
+*.kicad_pcb-bak
+_autosave-*
