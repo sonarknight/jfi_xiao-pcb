@@ -555,14 +555,6 @@
         "tuning_profile": "",
         "via_diameter": 0.8,
         "via_drill": 0.4
-      },
-      {
-        "clearance": 0.25,
-        "name": "PWR_SYS_USB",
-        "priority": 0,
-        "track_width": 1.0,
-        "via_diameter": 0.8,
-        "via_drill": 0.4
       }
     ],
     "meta": {
@@ -622,10 +614,6 @@
       {
         "netclass": "PWR_BAT_BOOST",
         "pattern": "BOOST_IN"
-      },
-      {
-        "netclass": "PWR_SYS_USB",
-        "pattern": "SYS_USB_5V"
       }
     ]
   },
