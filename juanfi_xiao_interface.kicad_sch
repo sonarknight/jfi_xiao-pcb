@@ -7336,6 +7336,16 @@
 		(diameter 0)
 		(uuid "7c2788d3-932d-4b37-b063-9623a6eddda8")
 	)
+	(junction
+		(at 135.89 90.17)
+		(diameter 0)
+		(uuid "795000b0-bf0b-49ff-af7e-5ea1c3d08913")
+	)
+	(junction
+		(at 135.89 97.79)
+		(diameter 0)
+		(uuid "130ae69f-193f-462f-a77c-4482ad3e2424")
+	)
 	(no_connect
 		(at 38.1 83.82)
 		(uuid "51bf9324-3907-4340-9b8e-316b7281bf2d")
@@ -8391,6 +8401,34 @@
 			(xy 50.8 36.83)
 		)
 		(uuid "ceed5da5-af9b-428b-9408-3b7f36b16e97")
+	)
+	(wire
+		(pts
+			(xy 68.58 12.7)
+			(xy 66.04 12.7)
+		)
+		(uuid "60358c07-7df9-473f-8eb1-e4b1c151b1b3")
+	)
+	(wire
+		(pts
+			(xy 66.04 12.7)
+			(xy 66.04 15.24)
+		)
+		(uuid "49333c6d-f57c-463c-9e6f-6d4ee8799d20")
+	)
+	(wire
+		(pts
+			(xy 120.65 90.17)
+			(xy 151.13 90.17)
+		)
+		(uuid "21d09a70-94c9-4511-830a-0a58b6ec5d47")
+	)
+	(wire
+		(pts
+			(xy 120.65 97.79)
+			(xy 151.13 97.79)
+		)
+		(uuid "a8be94b4-7c02-4ddc-a36c-90ff74485f73")
 	)
 	(text "A2: 12V BOOST — TPS61085 REFERENCE DESIGN"
 		(at 100 15 0)
@@ -9710,6 +9748,46 @@
 		)
 		(uuid "16ec8a0f-55aa-4954-921f-3aec137fca06")
 	)
+  (text "USB-C + BATTERY POWER INPUTS"
+    (at 10.16 8.89 0)
+    (effects (font (size 1.27 1.27)))
+    (uuid "d5ddd381-1769-443e-aca5-ed2955b07463")
+  )
+  (text "12 V BOOST + OUTPUT FILTER"
+    (at 99.06 8.89 0)
+    (effects (font (size 1.27 1.27)))
+    (uuid "69be0f1b-0e28-4708-95c6-5665532c5185")
+  )
+  (text "POWER MUX / SOURCE PRIORITY"
+    (at 76.2 54.61 0)
+    (effects (font (size 1.27 1.27)))
+    (uuid "37cffb33-7ee1-4a8f-b204-601cf24bacc1")
+  )
+  (text "SYS_USB_5V / VBAT_PROT -> TPS2116 -> BOOST_IN -> TPS61085 -> +12V"
+    (at 125.73 60.96 0)
+    (effects (font (size 0.8 0.8)))
+    (uuid "465b3d89-f120-4804-8ba1-5caf5c1050d2")
+  )
+  (text "XIAO MCU / STATUS / DEBUG"
+    (at 15.24 69.85 0)
+    (effects (font (size 1.27 1.27)))
+    (uuid "aca2a069-752c-4ddf-9137-0cd1246af06d")
+  )
+  (text "COIN INPUT / ISOLATION / CONDITIONING"
+    (at 15.24 105.41 0)
+    (effects (font (size 1.27 1.27)))
+    (uuid "a30f91ac-ae24-4d8a-a2b5-181a874ea0a5")
+  )
+  (text "Signal flow: COIN I/O -> protection -> bridge -> optocoupler -> Schmitt trigger -> GPIO4"
+    (at 99.06 105.41 0)
+    (effects (font (size 0.8 0.8)))
+    (uuid "6c73692c-d3bc-468d-a6ca-c91678621b1b")
+  )
+  (text "TEST POINTS"
+    (at 15.24 153.67 0)
+    (effects (font (size 1.27 1.27)))
+    (uuid "f03b055e-1daa-43c8-a0f3-20812e0803e7")
+  )
 	(symbol
 		(lib_id "Device:Battery_Cell")
 		(at 17.78 34.29 270)
@@ -9719,7 +9797,7 @@
 		(dnp no)
 		(uuid "d97da10f-77d7-42ac-a3b8-db22ffbe9e8d")
 		(property "Reference" "BT1"
-			(at 15.24 31.75 0)
+			(at 20.32 36.83 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9727,8 +9805,8 @@
 				(justify left)
 			)
 		)
-		(property "Value" "1S LiPo 3.7V / 4.2V"
-			(at 17.78 31.75 0)
+		(property "Value" "EXTERNAL 1S LIPO"
+			(at 17.78 36.83 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9762,7 +9840,34 @@
 				)
 			)
 		)
-	)
+	
+		(property "DNP" "1"
+			(at 17.78 34.29 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Assembly" "EXTERNAL / NOT FITTED"
+			(at 17.78 34.29 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Audit_Note" "Select exact cell/BMS; not assembled by JLCPCB"
+			(at 17.78 34.29 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		))
 	(symbol
 		(lib_id "Connector_Generic:Conn_01x02")
 		(at 30.48 34.29 180)
@@ -9779,7 +9884,7 @@
 				)
 			)
 		)
-		(property "Value" "LIPO JST-PH 2PIN"
+		(property "Value" "LIPO IN"
 			(at 30.48 29.21 0)
 			(effects
 				(font
@@ -9830,7 +9935,7 @@
 				)
 			)
 		)
-		(property "Value" "1.5A PTC, MPN TBD - validate hold/trip curve"
+		(property "Value" "PTC 1.5A"
 			(at 44.45 31.75 90)
 			(effects
 				(font
@@ -9864,7 +9969,34 @@
 				)
 			)
 		)
-	)
+	
+		(property "MPN" "MF-NSMF150-2"
+			(at 44.45 34.29 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C89655"
+			(at 44.45 34.29 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Audit_Note" "Validate hold/trip curve at max ambient and fault current"
+			(at 44.45 34.29 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		))
 	(symbol
 		(lib_id "Transistor_FET:Q_PMOS_GSD")
 		(at 60.96 34.29 90)
@@ -9882,7 +10014,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "AO3401A REV-POL"
+		(property "Value" "AO3401A"
 			(at 60.96 29.21 0)
 			(effects
 				(font
@@ -9917,7 +10049,25 @@
 				)
 			)
 		)
-	)
+	
+		(property "MPN" "AO3401A"
+			(at 60.96 34.29 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C15127"
+			(at 60.96 34.29 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		))
 	(symbol
 		(lib_id "Device:R")
 		(at 60.96 46.99 0)
@@ -9968,7 +10118,25 @@
 				)
 			)
 		)
-	)
+	
+		(property "MPN" "0603WAF1003T5E"
+			(at 60.96 46.99 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C25803"
+			(at 60.96 46.99 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		))
 	(symbol
 		(lib_id "Device:C_Polarized")
 		(at 78.74 44.45 0)
@@ -10021,7 +10189,25 @@
 				)
 			)
 		)
-	)
+	
+		(property "MPN" "CL21A106KAYNNNE"
+			(at 78.74 44.45 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C15850"
+			(at 78.74 44.45 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		))
 	(symbol
 		(lib_id "Regulator_Switching:TPS61085DGK")
 		(at 130.81 33.02 0)
@@ -10039,7 +10225,7 @@
 				(justify left top)
 			)
 		)
-		(property "Value" "TPS61085 12V BOOST"
+		(property "Value" "TPS61085DGKR"
 			(at 132.08 24.13 0)
 			(effects
 				(font
@@ -10074,7 +10260,25 @@
 				)
 			)
 		)
-	)
+	
+		(property "MPN" "TPS61085DGKR"
+			(at 130.81 33.02 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C113659"
+			(at 130.81 33.02 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		))
 	(symbol
 		(lib_id "Device:L")
 		(at 104.14 38.1 90)
@@ -10091,7 +10295,7 @@
 				)
 			)
 		)
-		(property "Value" "3.3uH, Isat >=3.5A preferred, LOW DCR, MPN TBD"
+		(property "Value" "3.3uH"
 			(at 104.14 36.195 90)
 			(effects
 				(font
@@ -10125,7 +10329,16 @@
 				)
 			)
 		)
-	)
+	
+		(property "Audit_Note" "BLOCKER: select stocked Isat >=3.5A low-DCR part from peak/RMS current calculation; assign exact footprint"
+			(at 104.14 38.1 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		))
 	(symbol
 		(lib_id "Diode:PMEG2010AEH")
 		(at 154.94 38.1 180)
@@ -10135,7 +10348,7 @@
 		(dnp no)
 		(uuid "5080fce5-3596-4aca-bb96-9a4f32760226")
 		(property "Reference" "D1"
-			(at 154.94 35.56 0)
+			(at 154.94 40.64 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10143,7 +10356,7 @@
 			)
 		)
 		(property "Value" "PMEG2010AEH"
-			(at 154.94 40.64 0)
+			(at 154.94 35.56 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10176,7 +10389,25 @@
 				)
 			)
 		)
-	)
+	
+		(property "MPN" "PMEG2010AEH,115"
+			(at 154.94 38.1 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C110921"
+			(at 154.94 38.1 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		))
 	(symbol
 		(lib_id "Device:C_Polarized")
 		(at 104.14 49.53 0)
@@ -10194,7 +10425,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "10uF 16V CIN"
+		(property "Value" "10uF/16V"
 			(at 104.775 52.07 0)
 			(effects
 				(font
@@ -10229,7 +10460,25 @@
 				)
 			)
 		)
-	)
+	
+		(property "MPN" "CL21A106KAYNNNE"
+			(at 104.14 49.53 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C15850"
+			(at 104.14 49.53 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		))
 	(symbol
 		(lib_id "Device:C")
 		(at 114.3 49.53 0)
@@ -10247,7 +10496,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "1uF 16V BYPASS"
+		(property "Value" "1uF/16V"
 			(at 114.935 52.07 0)
 			(effects
 				(font
@@ -10282,7 +10531,25 @@
 				)
 			)
 		)
-	)
+	
+		(property "MPN" "CL10A105KB8NNNC"
+			(at 114.3 49.53 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C15849"
+			(at 114.3 49.53 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		))
 	(symbol
 		(lib_id "Device:C")
 		(at 123.19 50.8 0)
@@ -10300,7 +10567,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "100nF SS"
+		(property "Value" "100nF"
 			(at 123.825 53.34 0)
 			(effects
 				(font
@@ -10335,7 +10602,25 @@
 				)
 			)
 		)
-	)
+	
+		(property "MPN" "CC0603KRX7R9BB104"
+			(at 123.19 50.8 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C14663"
+			(at 123.19 50.8 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		))
 	(symbol
 		(lib_id "Device:R")
 		(at 184.15 35.56 0)
@@ -10386,7 +10671,25 @@
 				)
 			)
 		)
-	)
+	
+		(property "MPN" "0603WAF1583T5E"
+			(at 184.15 35.56 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C22883"
+			(at 184.15 35.56 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		))
 	(symbol
 		(lib_id "Device:R")
 		(at 184.15 48.26 0)
@@ -10437,7 +10740,25 @@
 				)
 			)
 		)
-	)
+	
+		(property "MPN" "0603WAF1822T5E"
+			(at 184.15 48.26 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C22892"
+			(at 184.15 48.26 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		))
 	(symbol
 		(lib_id "Device:R")
 		(at 149.86 49.53 90)
@@ -10488,7 +10809,25 @@
 				)
 			)
 		)
-	)
+	
+		(property "MPN" "0603WAF4702T5E"
+			(at 149.86 49.53 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C25819"
+			(at 149.86 49.53 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		))
 	(symbol
 		(lib_id "Device:C")
 		(at 161.29 49.53 0)
@@ -10664,7 +11003,7 @@
 				)
 			)
 		)
-		(property "Value" "FERRITE >=0.5A, MPN TBD - verify current rating"
+		(property "Value" "60R@100MHz"
 			(at 210.82 34.29 90)
 			(effects
 				(font
@@ -10698,7 +11037,25 @@
 				)
 			)
 		)
-	)
+	
+		(property "MPN" "BLM21PG600SN1D"
+			(at 210.82 38.1 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C18305"
+			(at 210.82 38.1 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		))
 	(symbol
 		(lib_id "Device:C_Polarized")
 		(at 226.06 46.99 0)
@@ -10804,7 +11161,25 @@
 				)
 			)
 		)
-	)
+	
+		(property "MPN" "CC0603KRX7R9BB104"
+			(at 237.49 46.99 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C14663"
+			(at 237.49 46.99 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		))
 	(symbol
 		(lib_id "JuanFi_XIAO:Seeed_XIAO_ESP32C3_BAT")
 		(at 55.88 86.36 0)
@@ -10821,7 +11196,7 @@
 				)
 			)
 		)
-		(property "Value" "Seeed XIAO ESP32-C3"
+		(property "Value" "XIAO ESP32-C3"
 			(at 55.88 101.6 0)
 			(effects
 				(font
@@ -10855,7 +11230,34 @@
 				)
 			)
 		)
-	)
+	
+		(property "Assembly" "CONSIGNED / HAND INSTALL"
+			(at 55.88 86.36 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Audit_Note" "BLOCKER: replace custom carrier land pattern with authoritative Seeed footprint and validate underside/BAT pads"
+			(at 55.88 86.36 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "113991054"
+			(at 55.88 86.36 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		))
 	(symbol
 		(lib_id "Device:C_Polarized")
 		(at 120.65 93.98 0)
@@ -10908,7 +11310,25 @@
 				)
 			)
 		)
-	)
+	
+		(property "MPN" "CL21A106KAYNNNE"
+			(at 120.65 93.98 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C15850"
+			(at 120.65 93.98 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		))
 	(symbol
 		(lib_id "Device:C")
 		(at 135.89 93.98 0)
@@ -10961,7 +11381,25 @@
 				)
 			)
 		)
-	)
+	
+		(property "MPN" "CL10A105KB8NNNC"
+			(at 135.89 93.98 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C15849"
+			(at 135.89 93.98 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		))
 	(symbol
 		(lib_id "Device:C")
 		(at 151.13 93.98 0)
@@ -11014,7 +11452,25 @@
 				)
 			)
 		)
-	)
+	
+		(property "MPN" "CC0603KRX7R9BB104"
+			(at 151.13 93.98 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C14663"
+			(at 151.13 93.98 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		))
 	(symbol
 		(lib_id "Device:R")
 		(at 215.9 85.09 90)
@@ -11065,7 +11521,25 @@
 				)
 			)
 		)
-	)
+	
+		(property "MPN" "0603WAF1001T5E"
+			(at 215.9 85.09 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C21190"
+			(at 215.9 85.09 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		))
 	(symbol
 		(lib_id "Device:LED")
 		(at 228.6 85.09 180)
@@ -11184,7 +11658,7 @@
 				)
 			)
 		)
-		(property "Value" "ALLAN 1238A/1239"
+		(property "Value" "COIN I/O"
 			(at 20.32 121.92 0)
 			(effects
 				(font
@@ -11235,7 +11709,7 @@
 				)
 			)
 		)
-		(property "Value" "470R 1W"
+		(property "Value" "470R / 1W"
 			(at 45.72 127 90)
 			(effects
 				(font
@@ -11269,7 +11743,16 @@
 				)
 			)
 		)
-	)
+	
+		(property "Audit_Note" "BLOCKER: generic 1206 is not automatically 1W; calculate continuous/pulse dissipation and select rated part/footprint"
+			(at 45.72 127 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		))
 	(symbol
 		(lib_id "Device:D_TVS")
 		(at 59.69 139.7 90)
@@ -11320,7 +11803,25 @@
 				)
 			)
 		)
-	)
+	
+		(property "MPN" "SMBJ15CA"
+			(at 59.69 139.7 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C78809"
+			(at 59.69 139.7 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		))
 	(symbol
 		(lib_id "Device:R")
 		(at 69.85 116.84 0)
@@ -11337,7 +11838,7 @@
 				)
 			)
 		)
-		(property "Value" "2.2k OUTPUT PULL-UP"
+		(property "Value" "2.2k"
 			(at 69.85 116.84 90)
 			(effects
 				(font
@@ -11389,7 +11890,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "MB10S BRIDGE"
+		(property "Value" "MB10S"
 			(at 93.98 125.73 0)
 			(effects
 				(font
@@ -11424,7 +11925,25 @@
 				)
 			)
 		)
-	)
+	
+		(property "MPN" "MB10S-50MIL"
+			(at 91.44 130.81 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C2488"
+			(at 91.44 130.81 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		))
 	(symbol
 		(lib_id "Device:R")
 		(at 110.49 128.27 90)
@@ -11441,7 +11960,7 @@
 				)
 			)
 		)
-		(property "Value" "1k OPTO LED"
+		(property "Value" "1k"
 			(at 110.49 128.27 90)
 			(effects
 				(font
@@ -11493,7 +12012,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "PC817C"
+		(property "Value" "LTV-817S"
 			(at 132.08 125.73 0)
 			(effects
 				(font
@@ -11502,7 +12021,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Package_DIP:DIP-4_W7.62mm"
+		(property "Footprint" "Package_DIP:SMDIP-4_W7.62mm"
 			(at 132.08 130.81 0)
 			(hide yes)
 			(effects
@@ -11528,7 +12047,34 @@
 				)
 			)
 		)
-	)
+	
+		(property "MPN" "LTV-817S-TA1-C"
+			(at 132.08 130.81 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C109227"
+			(at 132.08 130.81 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Audit_Note" "SMD conversion; pinout 1=A 2=K 3=E 4=C; verify courtyard against vendor drawing"
+			(at 132.08 130.81 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		))
 	(symbol
 		(lib_id "Device:R")
 		(at 153.67 118.11 0)
@@ -11579,7 +12125,25 @@
 				)
 			)
 		)
-	)
+	
+		(property "MPN" "0603WAF1002T5E"
+			(at 153.67 118.11 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C25804"
+			(at 153.67 118.11 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		))
 	(symbol
 		(lib_id "74xGxx:SN74LVC1G14DBV")
 		(at 182.88 130.81 0)
@@ -11597,7 +12161,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "74LVC1G14"
+		(property "Value" "SN74LVC1G14"
 			(at 182.88 134.62 0)
 			(effects
 				(font
@@ -11632,7 +12196,25 @@
 				)
 			)
 		)
-	)
+	
+		(property "MPN" "SN74LVC1G14DBVR"
+			(at 182.88 130.81 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C7835"
+			(at 182.88 130.81 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		))
 	(symbol
 		(lib_id "Device:C")
 		(at 204.47 140.97 0)
@@ -11685,7 +12267,25 @@
 				)
 			)
 		)
-	)
+	
+		(property "MPN" "CC0603KRX7R9BB104"
+			(at 204.47 140.97 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C14663"
+			(at 204.47 140.97 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		))
 	(symbol
 		(lib_id "Device:R")
 		(at 229.87 130.81 90)
@@ -11736,7 +12336,25 @@
 				)
 			)
 		)
-	)
+	
+		(property "MPN" "0603WAF1001T5E"
+			(at 229.87 130.81 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C21190"
+			(at 229.87 130.81 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		))
 	(symbol
 		(lib_id "Device:C")
 		(at 247.65 140.97 0)
@@ -13980,7 +14598,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "100nF U4 LOCAL DECOUPLING"
+		(property "Value" "100nF"
 			(at 216.535 123.19 0)
 			(effects
 				(font
@@ -14015,17 +14633,9 @@
 				)
 			)
 		)
-	)
-	(symbol
-		(lib_id "power:+3V3")
-		(at 153.67 114.3 0)
-		(unit 1)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "1dcd9b43-1c17-4ad5-9269-69cfa26e30e9")
-		(property "Reference" "#PWR029"
-			(at 153.67 118.11 0)
+	
+		(property "MPN" "CC0603KRX7R9BB104"
+			(at 215.9 120.65 0)
 			(hide yes)
 			(effects
 				(font
@@ -14033,197 +14643,15 @@
 				)
 			)
 		)
-		(property "Value" "+3V3"
-			(at 153.67 110.744 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 153.67 114.3 0)
+		(property "LCSC" "C14663"
+			(at 215.9 120.65 0)
 			(hide yes)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
 			)
-		)
-		(property "Datasheet" ""
-			(at 153.67 114.3 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(instances
-			(project "juanfi_xiao_interface"
-				(path "/7c484fbf-3008-409b-8f6a-61ff4ed2558d"
-					(reference "#PWR029")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:+3V3")
-		(at 177.8 120.65 0)
-		(unit 1)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "dd0a38d7-cc8e-40e8-81b9-e075f9c8176e")
-		(property "Reference" "#PWR030"
-			(at 177.8 124.46 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "+3V3"
-			(at 177.8 117.094 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 177.8 120.65 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 177.8 120.65 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(instances
-			(project "juanfi_xiao_interface"
-				(path "/7c484fbf-3008-409b-8f6a-61ff4ed2558d"
-					(reference "#PWR030")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:GND")
-		(at 177.8 140.97 0)
-		(unit 1)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "90b2ea78-79c4-496d-a539-e6cc2d1a6448")
-		(property "Reference" "#PWR031"
-			(at 177.8 147.32 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GND"
-			(at 177.8 144.78 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 177.8 140.97 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 177.8 140.97 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(instances
-			(project "juanfi_xiao_interface"
-				(path "/7c484fbf-3008-409b-8f6a-61ff4ed2558d"
-					(reference "#PWR031")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:GND")
-		(at 204.47 144.78 0)
-		(unit 1)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "a355389b-8beb-49c9-ab6c-ac1a900371d7")
-		(property "Reference" "#PWR032"
-			(at 204.47 151.13 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GND"
-			(at 204.47 148.59 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 204.47 144.78 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 204.47 144.78 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(instances
-			(project "juanfi_xiao_interface"
-				(path "/7c484fbf-3008-409b-8f6a-61ff4ed2558d"
-					(reference "#PWR032")
-					(unit 1)
-				)
-			)
-		)
-	)
+		))
 	(symbol
 		(lib_id "power:+3V3")
 		(at 215.9 116.84 0)
@@ -14396,7 +14824,7 @@
 				)
 			)
 		)
-		(property "Value" "TPS2116 USB-PRIORITY POWER MUX, MPN TPS2116DRLR"
+		(property "Value" "TPS2116DRLR"
 			(at 95.25 74.93 0)
 			(effects
 				(font
@@ -14404,7 +14832,7 @@
 				)
 			)
 		)
-		(property "Footprint" "TBD — authoritative TPS2116DRLR SOT-5X3/DRL CAD import required"
+		(property "Footprint" "Package_TO_SOT_SMD:SOT-583-8"
 			(at 95.25 67.31 0)
 			(hide yes)
 			(effects
@@ -14430,7 +14858,34 @@
 				)
 			)
 		)
-	)
+	
+		(property "MPN" "TPS2116DRLR"
+			(at 95.25 67.31 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C3235557"
+			(at 95.25 67.31 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Audit_Note" "TI DRL 8-pin SOT-5X3; verify pin-1 orientation during PCB placement"
+			(at 95.25 67.31 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		))
 	(symbol
 		(lib_id "Device:C")
 		(at 73.66 67.31 0)
@@ -14448,7 +14903,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "1uF 10V TPS2116 VIN1 BYPASS"
+		(property "Value" "1uF/10V"
 			(at 74.295 69.85 0)
 			(effects
 				(font
@@ -14483,7 +14938,25 @@
 				)
 			)
 		)
-	)
+	
+		(property "MPN" "CL10A105KB8NNNC"
+			(at 73.66 67.31 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C15849"
+			(at 73.66 67.31 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		))
 	(symbol
 		(lib_id "Device:C")
 		(at 73.66 77.47 0)
@@ -14501,7 +14974,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "1uF 10V TPS2116 VIN2 BYPASS"
+		(property "Value" "1uF/10V"
 			(at 74.295 80.01 0)
 			(effects
 				(font
@@ -14536,7 +15009,25 @@
 				)
 			)
 		)
-	)
+	
+		(property "MPN" "CL10A105KB8NNNC"
+			(at 73.66 77.47 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C15849"
+			(at 73.66 77.47 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		))
 	(symbol
 		(lib_id "Device:R")
 		(at 116.84 67.31 90)
@@ -14553,7 +15044,7 @@
 				)
 			)
 		)
-		(property "Value" "30.1k 1% PR1 TOP"
+		(property "Value" "30.1k 1%"
 			(at 116.84 67.31 90)
 			(effects
 				(font
@@ -14587,7 +15078,25 @@
 				)
 			)
 		)
-	)
+	
+		(property "MPN" "0603WAF3012T5E"
+			(at 116.84 67.31 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C23000"
+			(at 116.84 67.31 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		))
 	(symbol
 		(lib_id "Device:R")
 		(at 116.84 77.47 90)
@@ -14604,7 +15113,7 @@
 				)
 			)
 		)
-		(property "Value" "10k 1% PR1 BOTTOM"
+		(property "Value" "10k 1%"
 			(at 116.84 77.47 90)
 			(effects
 				(font
@@ -14638,7 +15147,25 @@
 				)
 			)
 		)
-	)
+	
+		(property "MPN" "0603WAF1002T5E"
+			(at 116.84 77.47 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C25804"
+			(at 116.84 77.47 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		))
 	(symbol
 		(lib_id "Connector:USB_C_Receptacle_PowerOnly_6P")
 		(at 20.32 22.86 0)
@@ -14656,7 +15183,7 @@
 				(justify bottom)
 			)
 		)
-		(property "Value" "SYSTEM USB-C POWER INPUT (>=2A)"
+		(property "Value" "USB-C POWER IN"
 			(at 20.32 8.89 0)
 			(effects
 				(font
@@ -14691,7 +15218,25 @@
 				)
 			)
 		)
-	)
+	
+		(property "MPN" "USB4125-GF-A"
+			(at 20.32 22.86 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C3151650"
+			(at 20.32 22.86 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		))
 	(symbol
 		(lib_id "Device:R")
 		(at 45.72 27.94 0)
@@ -14708,7 +15253,7 @@
 				)
 			)
 		)
-		(property "Value" "5.1k CC1 SINK"
+		(property "Value" "5.1k"
 			(at 45.72 27.94 90)
 			(effects
 				(font
@@ -14742,7 +15287,25 @@
 				)
 			)
 		)
-	)
+	
+		(property "MPN" "0603WAF5101T5E"
+			(at 45.72 27.94 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C23186"
+			(at 45.72 27.94 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		))
 	(symbol
 		(lib_id "Device:R")
 		(at 45.72 30.48 0)
@@ -14759,7 +15322,7 @@
 				)
 			)
 		)
-		(property "Value" "5.1k CC2 SINK"
+		(property "Value" "5.1k"
 			(at 45.72 30.48 90)
 			(effects
 				(font
@@ -14793,7 +15356,25 @@
 				)
 			)
 		)
-	)
+	
+		(property "MPN" "0603WAF5101T5E"
+			(at 45.72 30.48 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C23186"
+			(at 45.72 30.48 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		))
 	(symbol
 		(lib_id "Device:D")
 		(at 54.61 64.77 0)
@@ -14810,7 +15391,7 @@
 				)
 			)
 		)
-		(property "Value" "SCHOTTKY XIAO VBUS ISOLATION >=2A, MPN TBD"
+		(property "Value" "SS34"
 			(at 54.61 67.31 0)
 			(effects
 				(font
@@ -14844,7 +15425,34 @@
 				)
 			)
 		)
-	)
+	
+		(property "MPN" "SS34"
+			(at 54.61 64.77 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C8678"
+			(at 54.61 64.77 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Audit_Note" "Verify forward-drop/thermal margin at worst-case XIAO load"
+			(at 54.61 64.77 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		))
 	(symbol
 		(lib_id "Device:D_TVS")
 		(at 45.72 20.32 0)
@@ -14861,7 +15469,7 @@
 				)
 			)
 		)
-		(property "Value" "USB VBUS TVS/ESD, MPN TBD"
+		(property "Value" "5V VBUS TVS"
 			(at 45.72 22.86 0)
 			(effects
 				(font
@@ -14895,7 +15503,16 @@
 				)
 			)
 		)
-	)
+	
+		(property "Audit_Note" "Select exact low-clamp USB VBUS ESD/TVS after surge and TPS2116 abs-max review"
+			(at 45.72 20.32 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		))
 	(symbol
 		(lib_id "Device:C_Polarized")
 		(at 45.72 15.24 0)
@@ -14913,7 +15530,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "10uF 10V SYS USB BULK"
+		(property "Value" "10uF/10V"
 			(at 46.355 17.78 0)
 			(effects
 				(font
@@ -14948,7 +15565,25 @@
 				)
 			)
 		)
-	)
+	
+		(property "MPN" "CL21A106KAYNNNE"
+			(at 45.72 15.24 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C15850"
+			(at 45.72 15.24 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		))
 	(symbol
 		(lib_id "Device:C")
 		(at 55.88 15.24 0)
@@ -14966,7 +15601,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "100nF 10V SYS USB BYPASS"
+		(property "Value" "100nF"
 			(at 56.515 17.78 0)
 			(effects
 				(font
@@ -15001,7 +15636,25 @@
 				)
 			)
 		)
-	)
+	
+		(property "MPN" "CC0603KRX7R9BB104"
+			(at 55.88 15.24 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C14663"
+			(at 55.88 15.24 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		))
 	(symbol
 		(lib_id "Connector:TestPoint")
 		(at 111.76 67.31 0)
@@ -15120,7 +15773,7 @@
 				)
 			)
 		)
-		(property "Value" "10k STATUS PULL-UP"
+		(property "Value" "10k"
 			(at 116.84 72.39 90)
 			(effects
 				(font
@@ -15154,17 +15807,35 @@
 				)
 			)
 		)
-	)
+	
+		(property "MPN" "0603WAF1002T5E"
+			(at 116.84 72.39 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C25804"
+			(at 116.84 72.39 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		))
 	(symbol
 		(lib_id "power:PWR_FLAG")
-		(at 66.04 15.24 0)
+		(at 68.58 12.7 0)
 		(unit 1)
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
 		(uuid "59d100d7-63d9-418f-985f-fe5485b412ad")
 		(property "Reference" "#PWR036"
-			(at 66.04 13.335 0)
+			(at 68.58 10.795 0)
 			(hide yes)
 			(effects
 				(font
@@ -15173,7 +15844,7 @@
 			)
 		)
 		(property "Value" "PWR_FLAG"
-			(at 66.04 11.43 0)
+			(at 68.58 8.89 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -15181,7 +15852,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 66.04 15.24 0)
+			(at 68.58 12.7 0)
 			(hide yes)
 			(effects
 				(font
@@ -15190,7 +15861,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 66.04 15.24 0)
+			(at 68.58 12.7 0)
 			(hide yes)
 			(effects
 				(font
